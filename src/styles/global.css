@@ -321,3 +321,22 @@ strong {
     padding-left: 0;
   }
 }
+
+/* People who ask their phone or computer for less motion get none of the
+   smooth scrolling, slides or press bounces. Everyone else is unchanged. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:active {
+    transform: none;
+  }
+}
