@@ -1,0 +1,148 @@
+[
+ {
+  "guide": "home-maintenance/pool-fence-rules-victoria",
+  "slug": "pool-fence-vic",
+  "photo": false,
+  "inline": {
+   "headline": "Every spring, and before the inspector.",
+   "text": "Snap the pool area in Jib and it plans the fence and gate check, with a reminder every spring and well before your next certificate is due.",
+   "alt": "A mum crouching beside a black aluminium pool fence with a tape measure, checking its height from the pavers",
+   "jobs": [
+    {
+     "room": "Pool",
+     "title": "Pre-inspection pool fence check",
+     "description": "Height, gaps and the 900mm zone, all the way round.",
+     "timeEstimate": "About 10 minutes",
+     "verdict": "diy_safe",
+     "shoppingList": [
+      {
+       "item": "Tape measure",
+       "price": 15
+      }
+     ],
+     "directions": [
+      "Measure the height at a few points, from the ground",
+      "Check the gap under the bottom rail",
+      "Clear anything climbable from the 900mm zone",
+      "Let the gate go from every position"
+     ]
+    },
+    {
+     "room": "Pool",
+     "title": "Book the barrier inspection",
+     "verdict": "diy_safe"
+    },
+    {
+     "room": "Pool",
+     "title": "Oil the gate hinges and latch",
+     "verdict": "diy_safe"
+    }
+   ]
+  },
+  "end": {
+   "headline": "Ready before the inspector is.",
+   "alt": "Two kids in rash vests jumping into a backyard pool on a hot afternoon, a glass pool fence behind them",
+   "jobs": [
+    {
+     "room": "Pool",
+     "title": "Lodge the pool barrier certificate",
+     "description": "With council, within 30 days of the inspection.",
+     "timeEstimate": "About 15 minutes",
+     "verdict": "diy_safe",
+     "directions": [
+      "Find the certificate from the inspector",
+      "Lodge it on the council's website",
+      "Pay the lodgement fee",
+      "Note the next due date, 4 years on"
+     ]
+    },
+    {
+     "room": "Pool",
+     "title": "Move the pot plants off the fence",
+     "verdict": "diy_safe"
+    },
+    {
+     "room": "Pool",
+     "title": "Trim the hedge back from the fence",
+     "verdict": "diy_safe"
+    }
+   ]
+  }
+ },
+ {
+  "guide": "home-maintenance/pool-fence-rules-wa",
+  "slug": "pool-fence-wa",
+  "photo": false,
+  "inline": {
+   "headline": "Every spring, before swimming season.",
+   "text": "Snap the pool area in Jib and it plans the fence and gate check, and puts it back on your list every spring with the rest of the summer jobs.",
+   "alt": "A dad pulling on a closed black aluminium pool gate to check it has latched, in a Perth backyard",
+   "jobs": [
+    {
+     "room": "Pool",
+     "title": "Test the pool gate from every position",
+     "description": "It must shut and latch on its own, without bouncing open.",
+     "timeEstimate": "About 5 minutes",
+     "verdict": "diy_safe",
+     "shoppingList": [
+      {
+       "item": "Silicone spray",
+       "price": 12
+      }
+     ],
+     "directions": [
+      "Open it a little and let go",
+      "Open it halfway and let go",
+      "Open it all the way and let go",
+      "Push and pull the closed gate"
+     ]
+    },
+    {
+     "room": "Pool",
+     "title": "Top up the sand under the fence",
+     "verdict": "diy_safe"
+    },
+    {
+     "room": "Pool",
+     "title": "Move the BBQ off the fence",
+     "verdict": "diy_safe"
+    }
+   ]
+  },
+  "end": {
+   "headline": "Checked before the first swim.",
+   "alt": "A grinning boy in a rash vest and goggles resting his arms on the edge of a backyard pool, a black pool fence and palm trees behind",
+   "jobs": [
+    {
+     "room": "Pool",
+     "title": "Check the pool fence before summer",
+     "description": "Height, gaps and the clear zone, all the way round.",
+     "timeEstimate": "About 10 minutes",
+     "verdict": "diy_safe",
+     "shoppingList": [
+      {
+       "item": "Tape measure",
+       "price": 15
+      }
+     ],
+     "directions": [
+      "Measure 1.2m at a few points, from the ground",
+      "Check nothing is over 100mm under the fence",
+      "Clear the 900mm zone outside",
+      "Tighten any loose screws"
+     ]
+    },
+    {
+     "room": "Pool",
+     "title": "Clean the pool filter",
+     "verdict": "diy_safe"
+    },
+    {
+     "room": "Pool",
+     "title": "Oil the gate hinges and latch",
+     "verdict": "diy_safe"
+    }
+   ]
+  }
+ }
+]
