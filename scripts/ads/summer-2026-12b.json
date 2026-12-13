@@ -1,0 +1,78 @@
+[
+ {
+  "guide": "home-maintenance/pool-fence-rules-sa",
+  "slug": "pool-fence-sa",
+  "photo": false,
+  "inline": {
+   "headline": "Every spring, before swimming season.",
+   "text": "Snap the pool area in Jib and it plans the fence and gate check, and puts it back on your list every spring with the rest of the summer jobs.",
+   "alt": "A mum crouching beside a black aluminium pool fence with a tape measure, checking its height from the pavers in an Adelaide backyard",
+   "jobs": [
+    {
+     "room": "Pool",
+     "title": "Measure the pool fence height",
+     "description": "At least 1.2m all the way round, from the ground.",
+     "timeEstimate": "About 10 minutes",
+     "verdict": "diy_safe",
+     "shoppingList": [
+      {
+       "item": "Tape measure",
+       "price": 15
+      }
+     ],
+     "directions": [
+      "Measure at each post, from the ground",
+      "Check beside garden beds and steps",
+      "Check the gap under the bottom rail",
+      "Note any low spots to fix"
+     ]
+    },
+    {
+     "room": "Pool",
+     "title": "Move the pot plants off the fence",
+     "verdict": "diy_safe"
+    },
+    {
+     "room": "Pool",
+     "title": "Oil the gate hinges and latch",
+     "verdict": "diy_safe"
+    }
+   ]
+  },
+  "end": {
+   "headline": "Checked before the first swim.",
+   "alt": "A girl in a rash vest and goggles crouched on the edge of a backyard pool, about to jump in, a black pool fence behind her",
+   "jobs": [
+    {
+     "room": "Pool",
+     "title": "Test the pool gate from every position",
+     "description": "It must swing shut and latch on its own, every time.",
+     "timeEstimate": "About 5 minutes",
+     "verdict": "diy_safe",
+     "shoppingList": [
+      {
+       "item": "Silicone spray",
+       "price": 12
+      }
+     ],
+     "directions": [
+      "Open it a little and let go",
+      "Open it halfway and let go",
+      "Open it all the way and let go",
+      "Push and pull the closed gate"
+     ]
+    },
+    {
+     "room": "Pool",
+     "title": "Trim the shrubs back from the fence",
+     "verdict": "diy_safe"
+    },
+    {
+     "room": "Pool",
+     "title": "Clean the pool filter",
+     "verdict": "diy_safe"
+    }
+   ]
+  }
+ }
+]
