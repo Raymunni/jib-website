@@ -1,0 +1,72 @@
+[
+ {
+  "guide": "council-approval/who-pays-for-a-dividing-fence",
+  "slug": "dividing-fence",
+  "photo": false,
+  "inline": {
+   "headline": "Facts first, then the chat over the fence.",
+   "text": "Snap the old fence in Jib and it lists what to measure and photograph, so your quotes and your notice to next door start from the same facts.",
+   "alt": "A woman crouched beside an old grey timber paling fence with a rotted post, running a tape measure along the bottom rail",
+   "jobs": [
+    {
+     "room": "Backyard",
+     "title": "Measure the dividing fence",
+     "description": "The full length and height, post to post.",
+     "timeEstimate": "About 15 minutes",
+     "verdict": "diy_safe",
+     "shoppingList": [
+      {
+       "item": "Tape measure",
+       "price": 15
+      }
+     ],
+     "directions": [
+      "Measure the run from the front post to the back",
+      "Note the height of the old fence",
+      "Photograph rotted posts and broken palings",
+      "Write the totals down for the quotes"
+     ]
+    },
+    {
+     "room": "Backyard",
+     "title": "Get two quotes for the new fence",
+     "verdict": "diy_safe"
+    },
+    {
+     "room": "Backyard",
+     "title": "Send next door the fencing notice",
+     "verdict": "diy_safe"
+    }
+   ]
+  },
+  "end": {
+   "headline": "Half each, and done properly.",
+   "alt": "A golden retriever asleep on the lawn beside a new timber paling fence and a freshly mulched garden bed",
+   "jobs": [
+    {
+     "room": "Backyard",
+     "title": "Check the new fence before paying",
+     "description": "Straight, solid and built to the quote.",
+     "timeEstimate": "About 10 minutes",
+     "verdict": "diy_safe",
+     "directions": [
+      "Push each post to check it is firm",
+      "Sight along the top for a straight line",
+      "Check the height matches the quote",
+      "Photograph it for both households"
+     ]
+    },
+    {
+     "room": "Backyard",
+     "title": "Replant the bed along the fence",
+     "verdict": "diy_safe"
+    },
+    {
+     "room": "Backyard",
+     "title": "Clear the old palings away",
+     "verdict": "diy_safe"
+    }
+   ]
+  }
+ }
+]
