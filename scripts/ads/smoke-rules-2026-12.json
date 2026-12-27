@@ -1,0 +1,66 @@
+[
+ {
+  "guide": "home-maintenance/smoke-alarm-rules-by-state",
+  "slug": "smoke-rules",
+  "photo": false,
+  "inline": {
+   "headline": "Know which alarms are past it.",
+   "text": "Snap each smoke alarm in Jib and it lists what to check: the date on the back, the sensor type, and whether replacing it is DIY or a job for an electrician.",
+   "alt": "A woman at a kitchen table turning over an old yellowed smoke alarm to check the back, with two more old alarms and a new white one beside her",
+   "jobs": [
+    {
+     "room": "Hallway",
+     "title": "Check the date on every smoke alarm",
+     "description": "Anything over 10 years old gets replaced.",
+     "timeEstimate": "About 20 minutes",
+     "verdict": "diy_safe",
+     "directions": [
+      "Twist each alarm off its base",
+      "Read the date and sensor type on the back",
+      "List any older than 10 years",
+      "Refit each one and press test"
+     ]
+    },
+    {
+     "room": "Hallway",
+     "title": "Buy a matching set of new alarms",
+     "verdict": "diy_safe"
+    },
+    {
+     "room": "Bedroom",
+     "title": "Fit a smoke alarm in each bedroom",
+     "verdict": "diy_safe"
+    }
+   ]
+  },
+  "end": {
+   "headline": "Clean, tested and in date.",
+   "alt": "A man cleaning a hallway smoke alarm with a vacuum brush while his dog watches from a bedroom doorway",
+   "jobs": [
+    {
+     "room": "Hallway",
+     "title": "Vacuum the smoke alarms",
+     "description": "Dust in the vents sets them off or slows them down.",
+     "timeEstimate": "About 10 minutes",
+     "verdict": "diy_safe",
+     "directions": [
+      "Fit the soft brush to the vacuum",
+      "Brush gently around the vents",
+      "Press and hold the test button",
+      "Do every alarm in the house"
+     ]
+    },
+    {
+     "room": "Hallway",
+     "title": "Test the smoke alarms",
+     "verdict": "diy_safe"
+    },
+    {
+     "room": "Laundry",
+     "title": "Clean out the dryer lint filter",
+     "verdict": "diy_safe"
+    }
+   ]
+  }
+ }
+]

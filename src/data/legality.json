@@ -77,7 +77,7 @@
       "id": "battery-smoke-alarm",
       "name": "Replace a battery-only smoke alarm",
       "trade": "electrical",
-      "guide": "home-maintenance/queensland-smoke-alarm-laws-2027"
+      "guide": "home-maintenance/smoke-alarm-rules-by-state"
     },
     {
       "id": "plug-in-appliance",
@@ -113,7 +113,7 @@
       "id": "hardwired-smoke-alarm",
       "name": "Install a hardwired smoke alarm",
       "trade": "electrical",
-      "guide": "home-maintenance/queensland-smoke-alarm-laws-2027"
+      "guide": "diy-legal/can-i-install-a-hardwired-smoke-alarm-myself"
     },
     {
       "id": "oven-cooktop",
