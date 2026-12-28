@@ -1,0 +1,101 @@
+---
+// DIRECTION C, "One Saturday". For comparison only: removed before this goes anywhere.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Phone from '../../components/Phone.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import GetJib from '../../components/GetJib.astro';
+import Rating from '../../components/Rating.astro';
+import Rest from '../../components/home/Rest.astro';
+import DiyCheck from '../../components/home/DiyCheck.astro';
+import GuidesBand from '../../components/home/GuidesBand.astro';
+import Faq from '../../components/home/Faq.astro';
+import { homeFaqs } from '../../lib/homeFaq';
+import street from '../../assets/home/street.jpg';
+import note from '../../assets/home/note.jpg';
+import fixed from '../../assets/home/fixed.jpg';
+import aisle from '../../assets/home/aisle.jpg';
+import sJob from '../../assets/home/app-job.png';
+import sSteps from '../../assets/home/app-steps.png';
+import print from '../../assets/home/print.jpg';
+---
+
+<Base title="Direction C" description="Direction C" noindex over="light">
+  <div class="c">
+    <section class="street">
+      <Image src={street} alt="Three weatherboard houses on one street, from run down at dawn to finished at dusk" widths={[1400, 2200, 3061]} sizes="(max-width: 899px) 240vw, 100vw" format="webp" quality={80} loading="eager" class="st" />
+      <div class="wrap">
+        <h1>You know the one.</h1>
+        <p>Jib. For the jobs you’ve been meaning to do.</p>
+        <div class="go"><GetJib campaign="home" placement="hero" class="only-phone" /><div class="only-wide"><StoreButtons campaign="home" size="lg" /></div><Rating /></div>
+      </div>
+    </section>
+
+    <section class="day">
+      <div class="wrap">
+        <h2 class="display">It’s Saturday. You’ve got a morning.</h2>
+
+        <div class="h">
+          <div class="w"><time>8:10</time><h3>The cupboard door comes off in your hand. Again.</h3><p>You’ve been shutting it with a hair tie since winter. You take a photo of it.</p></div>
+          <Image src={note} alt="A crooked cupboard door held shut with a hair tie, with a note on it: You know the one" widths={[480, 900]} sizes="(max-width: 899px) 90vw, 560px" format="webp" quality={78} loading="lazy" class="pic" />
+        </div>
+        <div class="h flip">
+          <div class="w"><time>8:11</time><h3>It’s a hinge. You can do it. It’s thirty minutes and about $12.</h3><p>Normally you’d have three videos open by now.</p></div>
+          <div class="p"><Phone src={sJob} alt="Jib’s plan for the cupboard door: DIY, about $12, 30 minutes" /></div>
+        </div>
+        <div class="h">
+          <div class="w"><time>9:05</time><h3>One trip. One list.</h3><p>A repair plate, a hinge and some filler. The drill’s already in the garage and Jib knows it is, so it’s not on the list.</p></div>
+          <Image src={aisle} alt="A long hardware store aisle" widths={[480, 900]} sizes="(max-width: 899px) 90vw, 560px" format="webp" quality={78} loading="lazy" class="pic" />
+        </div>
+        <div class="h flip">
+          <div class="w"><time>9:40</time><h3>Step one. Take the door off the top hinge.</h3><p>Six steps, written for this door, with the phone propped on the bench.</p></div>
+          <div class="p"><Phone src={sSteps} alt="Jib’s six steps for the cupboard door" /></div>
+        </div>
+        <div class="h">
+          <div class="w"><time>10:15</time><h3>Sorted.</h3><p>It shuts. You open it again, just to shut it.</p></div>
+          <Image src={fixed} alt="The same cupboard door, straight and shut" widths={[480, 900]} sizes="(max-width: 899px) 90vw, 560px" format="webp" quality={78} loading="lazy" class="pic" />
+        </div>
+        <div class="h flip last">
+          <div class="w"><time>10:16</time><h3>There’s still a morning left.</h3><p>The hallway picture is fifteen minutes. The nail’s already in.</p></div>
+          <Image src={print} alt="A framed picture leaning on a hallway wall under its nail" widths={[480, 900]} sizes="(max-width: 899px) 90vw, 560px" format="webp" quality={78} loading="lazy" class="pic" />
+        </div>
+      </div>
+    </section>
+    <Rest /><DiyCheck /><GuidesBand /><Faq faqs={homeFaqs} />
+    <section class="dusk">
+      <Image src={street} alt="" widths={[1400, 2200, 3061]} sizes="200vw" format="webp" quality={78} loading="lazy" />
+      <div class="wrap"><h2>Do one this weekend.</h2><GetJib campaign="home" placement="end" class="only-phone" /><div class="only-wide"><StoreButtons campaign="home" size="lg" /></div></div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .street { position: relative; height: 100svh; min-height: 640px; overflow: hidden; color: #0b1b33; }
+  .street :global(.st) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  .street .wrap { position: relative; padding-top: clamp(104px, 15svh, 160px); }
+  h1 { margin: 0; font-size: min(11.2vw, 13rem); font-weight: 560; letter-spacing: -0.068em; line-height: 0.88; color: #0b1b33; }
+  .street p { margin: 20px 0 22px; font-size: clamp(1.15rem, 2vw, 1.8rem); font-weight: 500; letter-spacing: -0.035em; }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .c :global(.street .rating), .c :global(.street .rating *) { color: #0b1b33; }
+  .c :global(.getjib) { background: #0b1b33; color: #fff; }
+  .c :global(.getjib-sub) { color: rgba(255, 255, 255, 0.78); }
+  .day { background: linear-gradient(180deg, #262b33 0, #f0ddd6 130px, #e6ddea 18%, #b9d6f3 42%, #7fb4ea 66%, #2f6aae 84%, #0a2340 95%, var(--bg)); padding: clamp(150px, 18vw, 260px) 0 var(--section); color: #0b1b33; }
+  .day .display { color: #0b1b33; max-width: 10em; }
+  .h { display: grid; gap: 26px; align-items: center; margin-top: clamp(90px, 12vw, 180px); }
+  time { display: block; font-size: clamp(5rem, 13vw, 12rem); font-weight: 530; letter-spacing: -0.08em; line-height: 0.8; font-variant-numeric: tabular-nums; }
+  .h h3 { margin: 26px 0 0; font-size: clamp(1.6rem, 2.7vw, 2.5rem); font-weight: 560; letter-spacing: -0.05em; line-height: 1.05; color: inherit; max-width: 17em; }
+  .h p { margin: 14px 0 0; font-size: clamp(1.08rem, 1.4vw, 1.25rem); max-width: 36ch; line-height: 1.45; }
+  .day :global(.pic) { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 28px; }
+  .p { width: min(74%, 320px); justify-self: center; }
+  .last { color: #fff; }
+  .dusk { position: relative; margin: var(--section) 0 calc(var(--section) * -1); height: clamp(660px, 62vw, 960px); overflow: hidden; background: #1c5a9e; }
+  .dusk :global(img) { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; min-width: 100%; max-width: none; object-fit: cover; object-position: 100% 100%; }
+  .dusk .wrap { position: relative; padding-top: 80px; }
+  .dusk h2 { margin: 0 0 26px; font-size: min(9.4vw, 8.4rem); font-weight: 560; letter-spacing: -0.065em; line-height: 0.9; max-width: none; }
+  @media (max-width: 899px) { h1 { font-size: 21.5vw; max-width: 5em; } .street :global(.st) { object-position: 0 100%; } }
+  @media (min-width: 900px) {
+    .h { grid-template-columns: 1.15fr 1fr; gap: 80px; }
+    .flip .w { order: 2; }
+    .flip { grid-template-columns: 1fr 1.15fr; }
+  }
+</style>

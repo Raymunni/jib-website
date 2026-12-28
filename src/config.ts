@@ -7,9 +7,11 @@ export const SITE = {
   url: siteUrl,
   // Other names people search for, so "jibapp" as one word finds the site.
   alternateNames: ['Jib app', 'jibapp', 'Jib: DIY & Home Maintenance', 'Jib: Home Improvement Planner'],
-  tagline: 'Snap a photo, get the full job.',
+  // The brand line (28 Dec 2026, jib_jobs/docs/brand-philosophy.md). 'You know the one.' always travels with it.
+  line: 'You know the one.',
+  tagline: 'For the jobs you’ve been meaning to do.',
   description:
-    'Jib is the DIY and home maintenance app that tells you what you can legally DIY, what you need to buy, and what it will cost, then helps you plan and track every job around the house.',
+    'Jib is the home maintenance app for the jobs you’ve been meaning to do. Take a photo and it tells you what the job is, whether you can legally do it yourself, what it will cost and where to start.',
   email: 'ommybase@gmail.com',
   abn: '32 407 565 881',
   author: {

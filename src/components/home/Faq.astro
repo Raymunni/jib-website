@@ -1,0 +1,76 @@
+---
+import type { Qa } from '../../lib/homeFaq';
+interface Props { faqs: Qa[] }
+const { faqs } = Astro.props;
+---
+
+<section class="wrap faq" aria-labelledby="faq-title">
+  <h2 class="display" id="faq-title">Fair questions.</h2>
+  <div class="list">
+    {faqs.map((f, i) => (
+      <details open={i === 0}>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq {
+    margin-top: var(--section);
+    display: grid;
+    gap: 32px;
+  }
+  details {
+    border-top: 1px solid var(--hair);
+  }
+  details:last-child {
+    border-bottom: 1px solid var(--hair);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 68px;
+    padding: 12px 0;
+    font-size: 1.25rem;
+    font-weight: 530;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  /* A plus that turns into a minus. */
+  summary::after {
+    content: '';
+    flex: none;
+    width: 18px;
+    height: 18px;
+    background:
+      linear-gradient(var(--accent), var(--accent)) center / 18px 2px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) center / 2px 18px no-repeat;
+    transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+  }
+  details[open] summary::after {
+    background: linear-gradient(var(--accent), var(--accent)) center / 18px 2px no-repeat;
+    transform: rotate(180deg);
+  }
+  details p {
+    margin: 0;
+    padding: 0 40px 26px 0;
+    max-width: 60ch;
+    color: #b9c9dc;
+  }
+  @media (min-width: 900px) {
+    .faq {
+      grid-template-columns: 1fr 1.6fr;
+      gap: 60px;
+    }
+  }
+</style>

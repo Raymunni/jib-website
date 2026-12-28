@@ -1,0 +1,73 @@
+---
+// The end of the story: the note comes off, the door shuts, and there's one button.
+import { Image } from 'astro:assets';
+import StoreButtons from '../StoreButtons.astro';
+import GetJib from '../GetJib.astro';
+import Rating from '../Rating.astro';
+import note from '../../assets/home/note.jpg';
+import fixed from '../../assets/home/fixed.jpg';
+import type { Campaign } from '../../config';
+interface Props { campaign?: Campaign }
+const { campaign = 'home' } = Astro.props;
+---
+
+<section class="wrap final" aria-labelledby="final-title">
+  <div class="pair">
+    <figure><Image src={note} alt="A crooked cupboard door held shut with a hair tie. A blue note on it reads: You know the one." widths={[360, 640, 960]} sizes="(max-width: 899px) 46vw, 340px" format="webp" quality={78} loading="lazy" /></figure>
+    <figure><Image src={fixed} alt="The same cupboard door, straight and shut, with the note gone" widths={[360, 640, 960]} sizes="(max-width: 899px) 46vw, 340px" format="webp" quality={78} loading="lazy" /></figure>
+  </div>
+  <div class="end">
+    <h2 class="display" id="final-title">So, which one is it?</h2>
+    <p class="lead">Take a photo of it tonight. Jib will have the plan before you’ve talked yourself out of it.</p>
+    <GetJib campaign={campaign} placement="end" class="only-phone" />
+    <div class="only-wide"><StoreButtons campaign={campaign} size="lg" /></div>
+    <p class="proof"><Rating /><span>Free to download</span></p>
+  </div>
+</section>
+
+<style>
+  .final {
+    margin-top: var(--section);
+    display: grid;
+    gap: 40px;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 20px;
+  }
+  figure :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .end .lead {
+    margin: 20px 0 28px;
+    max-width: 34ch;
+  }
+  .proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 20px 0 0;
+    color: #b9c9dc;
+  }
+  @media (min-width: 900px) {
+    .final {
+      grid-template-columns: 1.25fr 1fr;
+      align-items: center;
+      gap: 72px;
+    }
+    .pair {
+      gap: 16px;
+    }
+    figure {
+      border-radius: 28px;
+    }
+  }
+</style>

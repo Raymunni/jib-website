@@ -1,0 +1,166 @@
+---
+// DIRECTION B, "The list". For comparison only: removed before this goes anywhere.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Phone from '../../components/Phone.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import GetJib from '../../components/GetJib.astro';
+import Rating from '../../components/Rating.astro';
+import DiyCheck from '../../components/home/DiyCheck.astro';
+import GuidesBand from '../../components/home/GuidesBand.astro';
+import Faq from '../../components/home/Faq.astro';
+import { homeFaqs } from '../../lib/homeFaq';
+import note from '../../assets/home/note.jpg';
+import fixed from '../../assets/home/fixed.jpg';
+import tap from '../../assets/home/tap.jpg';
+import gutter from '../../assets/home/gutter.jpg';
+import wall from '../../assets/home/wall.jpg';
+import print from '../../assets/home/print.jpg';
+import power from '../../assets/home/power.jpg';
+import sHome from '../../assets/home/app-home.png';
+import sTradie from '../../assets/home/app-tradie.png';
+import sNeed from '../../assets/home/app-need.png';
+import sSteps from '../../assets/home/app-steps.png';
+import sJob from '../../assets/home/app-job.png';
+import sList from '../../assets/home/app-list.png';
+import sCompare from '../../assets/home/app-compare.png';
+const list = [
+  { t: 'The cupboard door', v: '30 minutes', p: note, s: sSteps, alt: 'A crooked cupboard door held shut with a hair tie', line: 'The bottom hinge has pulled out. Six steps, about $12, starting at the top hinge.' },
+  { t: 'The gutter', v: '2 to 3 hours', p: gutter, s: sHome, alt: 'A small tree growing out of a gutter', line: 'There’s a tree in it. Scoop, flush, check the downpipe. About $12.' },
+  { t: 'The power point', v: 'Leave it to a sparky', p: power, s: sTradie, alt: 'A scorched power point', line: 'Licensed work in every state. Jib writes the message to the electrician.' },
+  { t: 'The living room wall', v: 'One weekend', p: wall, s: sNeed, alt: 'Four paint samples on a wall', line: 'About $134, because the roller and the brush are already in the shed.' },
+  { t: 'The hallway picture', v: '15 minutes', p: print, s: sJob, alt: 'A framed picture leaning on a wall', line: 'The nail’s been in the wall since you moved in.', photoOnly: true },
+  { t: 'The tap', v: 'Depends on the tap', p: tap, s: sJob, alt: 'A dripping tap with a tea towel tied round it', line: 'A washer is a 20 minute job. A mixer needs a cartridge, and in some states a plumber.', photoOnly: true },
+];
+const screens = [
+  { s: sHome, q: 'What is it?' }, { s: sTradie, q: 'Can I do it myself?' }, { s: sNeed, q: 'What will it cost?' }, { s: sSteps, q: 'Where do I start?' }, { s: sCompare, q: 'What will it look like?' },
+];
+---
+
+<Base title="Direction B" description="Direction B" noindex over="light">
+  <div class="b">
+    <section class="top">
+      <div class="wrap">
+        <h1>You know the one.</h1>
+        <div class="under">
+          <p>Jib. For the jobs you’ve been meaning to do.</p>
+          <div class="go"><GetJib campaign="home" placement="hero" class="only-phone" /><div class="only-wide"><StoreButtons campaign="home" size="lg" /></div><Rating /></div>
+        </div>
+        <ul class="list">
+          {list.map((x, i) => (
+            <li>
+              <details name="list" open={i === 0}>
+                <summary><span class="t"><span>{x.t}</span></span><span class="v">{x.v}</span></summary>
+                <div class="in">
+                  <Image src={x.p} alt={x.alt} widths={[480, 900, 1300]} sizes="(max-width: 899px) 90vw, 760px" format="webp" quality={78} loading={i ? 'lazy' : 'eager'} />
+                  <div class="r"><p>{x.line}</p>{!x.photoOnly && <div class="ph"><Phone src={x.s} alt="" /></div>}</div>
+                </div>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap five">
+      <h2 class="display">One photo. Five answers.</h2>
+      <ul>{screens.map((x) => <li><h3>{x.q}</h3><Phone src={x.s} alt={x.q} sizes="260px" /></li>)}</ul>
+    </section>
+    <section class="wrap share">
+      <div class="ph2"><Phone src={sList} alt="Jib’s home list with six jobs" /></div>
+      <div><h2 class="display">Get it off the fridge.</h2>
+      <p class="lead">Every job in the house on one list, on both your phones. Jib keeps the shopping list, the reminders and the photos with it.</p>
+      <a class="btn btn-ghost" href="/guides/features/">Everything Jib does</a></div>
+    </section>
+    <DiyCheck />
+    <GuidesBand />
+    <Faq faqs={homeFaqs} />
+    <section class="done"><div class="wrap">
+      <Image src={fixed} alt="The cupboard door, fixed" widths={[480, 900]} sizes="520px" format="webp" quality={78} />
+      <div><p class="struck">The cupboard door</p><h2 class="display">Sorted.</h2>
+      <GetJib campaign="home" placement="end" class="only-phone" /><div class="only-wide"><StoreButtons campaign="home" size="lg" /></div></div>
+    </div></section>
+  </div>
+</Base>
+
+<style>
+  .b {
+    --bg: #fff;
+    --ink: #0b1b33;
+    --text: #33445c;
+    --muted: #51617a;
+    --dim: #51617a;
+    --hair: rgba(11, 27, 51, 0.16);
+    --accent: #1f5fd6;
+    --accent-2: #1f5fd6;
+    background: #fff;
+    color: var(--text);
+  }
+  .b :global(.lead), .b :global(details p) { color: var(--text); }
+  .b :global(.check .note) { background: #0b1b33; color: #fff; --navy: #fff; }
+  .b :global(.check .states button) { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  .b :global(.check .states button[aria-pressed='true']) { background: #a9d0ff; color: #0b1b33; }
+  .b :global(.check .out li) { border-color: rgba(255, 255, 255, 0.16); }
+  .b :global(.check .out b) { color: #7fe0a4; }
+  .b :global(.check .out b[data-v='licensed']) { color: #ffb0a8; }
+  .b :global(.check .go) { background: #73aaff; color: #020d1c; }
+  .top {
+    background: linear-gradient(172deg, #bcdcff, #a9d0ff 45%, #9cc6fb);
+    color: #0b1b33;
+    padding: clamp(120px, 15vw, 190px) 0 clamp(64px, 8vw, 110px);
+  }
+  h1 {
+    margin: 0;
+    font: 700 min(17vw, 15.4rem) / 0.8 'Caveat', cursive;
+    letter-spacing: -0.045em;
+    transform: rotate(-2deg);
+    transform-origin: 0 100%;
+    color: #0b1b33;
+    text-wrap: balance;
+  }
+  .under { display: grid; gap: 18px; margin: 34px 0 clamp(56px, 8vw, 110px); }
+  .under p { margin: 0; font-size: clamp(1.2rem, 2vw, 1.8rem); font-weight: 500; letter-spacing: -0.035em; }
+  .go { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
+  .b :global(.top .rating), .b :global(.top .rating *) { color: #0b1b33; }
+  .b :global(.getjib) { background: #0b1b33; color: #fff; }
+  .b :global(.getjib-sub) { color: rgba(255, 255, 255, 0.78); }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { margin: 0; }
+  summary {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
+    padding: clamp(10px, 1.3vw, 18px) 0; cursor: pointer; list-style: none; color: #0b1b33;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .t { font-size: clamp(2.15rem, 7.6vw, 6.4rem); font-weight: 560; letter-spacing: -0.065em; line-height: 0.95; }
+  .t span { background: linear-gradient(#1f5fd6, #1f5fd6) 0 58% / 0 0.07em no-repeat; transition: background-size 0.4s cubic-bezier(0.2, 0, 0, 1); }
+  summary:hover .t span { background-size: 100% 0.07em; }
+  .v { flex: none; font-size: clamp(0.95rem, 1.6vw, 1.35rem); font-weight: 500; letter-spacing: -0.03em; }
+  .in { display: grid; gap: 22px; padding: 14px 0 34px; }
+  .in > :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; }
+  .r p { margin: 0; font-size: clamp(1.15rem, 1.9vw, 1.6rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.25; color: #0b1b33; }
+  .ph { width: 230px; margin-top: 24px; }
+  .five { margin-top: var(--section); }
+  .five ul { list-style: none; margin: 48px calc(var(--gutter) * -1) 0; padding: 0 var(--gutter) 40px; display: flex; gap: 22px; overflow-x: auto; }
+  .five li { flex: 0 0 230px; margin: 0; }
+  .five h3 { margin: 0 0 16px; font-size: 1.15rem; font-weight: 560; letter-spacing: -0.03em; }
+  .share { margin-top: var(--section); display: grid; gap: 40px; align-items: center; }
+  .share .lead { margin: 22px 0 26px; }
+  .ph2 { width: 270px; }
+  .b :global(.btn-ghost) { background: #e4f0ff; color: #0b1b33; }
+  .done { margin-top: var(--section); background: linear-gradient(172deg, #bcdcff, #a9d0ff); padding: clamp(56px, 7vw, 96px) 0; margin-bottom: calc(var(--section) * -1); }
+  .done .wrap { display: grid; gap: 34px; align-items: center; }
+  .done :global(img) { width: 100%; border-radius: 26px; aspect-ratio: 4 / 5; object-fit: cover; }
+  .done .display { margin: 0 0 28px; font-size: clamp(4rem, 11vw, 9rem); }
+  .struck { margin: 0 0 14px; font-size: clamp(1.5rem, 3.4vw, 2.8rem); font-weight: 530; letter-spacing: -0.055em; color: #33507c; text-decoration: line-through; text-decoration-thickness: 0.08em; text-decoration-color: #1f5fd6; }
+  @media (max-width: 899px) { h1 { font-size: 31vw; } .v { max-width: 6.5em; text-align: right; line-height: 1.1; } }
+  @media (min-width: 900px) {
+    .in { grid-template-columns: 1.5fr 1fr; gap: 48px; }
+    .in > :global(img) { aspect-ratio: auto; height: 560px; }
+    .r { display: flex; flex-direction: column; justify-content: space-between; height: 560px; overflow: hidden; }
+    .ph { width: 290px; margin-bottom: -170px; }
+    .five ul { display: grid; grid-template-columns: repeat(5, 1fr); overflow: visible; }
+    .share { grid-template-columns: 1fr 1.3fr; gap: 80px; }
+    .ph2 { width: 330px; justify-self: center; }
+    .done .wrap { grid-template-columns: 440px 1fr; gap: 80px; }
+  }
+</style>

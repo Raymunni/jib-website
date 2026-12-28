@@ -1,0 +1,63 @@
+---
+// The phone's sticky button. It waits off screen while any Get Jib button is in view.
+import { STORES, type Campaign } from '../config';
+interface Props { campaign?: Campaign }
+const { campaign = 'home' } = Astro.props;
+---
+
+<a class="mobile-cta is-away" href={`/app/?c=${campaign}`} data-get-app>
+  <span>Get Jib free</span><small>{STORES.ios.live && STORES.android.live ? 'iPhone and Android' : STORES.android.live ? 'On Android, iPhone soon' : 'Coming to iPhone and Android'}</small>
+</a>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.mobile-cta');
+  const ctas = document.querySelectorAll('.getjib');
+  if (bar && ctas.length && 'IntersectionObserver' in window) {
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+      bar.classList.toggle('is-away', seen.size > 0);
+    });
+    ctas.forEach((c) => io.observe(c));
+  } else bar?.classList.remove('is-away');
+</script>
+
+<style>
+  .mobile-cta {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    border-radius: 999px;
+    color: #020d1c;
+    background: #73aaff;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    box-shadow: 0 14px 34px rgba(0, 4, 12, 0.55);
+    transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1), visibility 0.35s;
+  }
+  .mobile-cta span {
+    font-weight: 600;
+    font-size: 1.08rem;
+  }
+  .mobile-cta small {
+    font-size: 0.86rem;
+    font-weight: 500;
+    opacity: 0.78;
+  }
+  .is-away {
+    transform: translateY(140%);
+    visibility: hidden;
+  }
+  @media (min-width: 900px) {
+    .mobile-cta {
+      display: none;
+    }
+  }
+</style>

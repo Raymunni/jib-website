@@ -13,9 +13,11 @@ interface Props {
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
+  // The header lies over the page's opening photo: 'light' is navy words on a pale photo, 'dark' white words.
+  over?: 'light' | 'dark';
 }
 
-const { title, description, ogImage = '/og/default.jpg', ogType = 'website', jsonLd = [], noindex = false } = Astro.props;
+const { title, description, ogImage = '/og/default.jpg', ogType = 'website', jsonLd = [], noindex = false, over } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
 const ogImageUrl = new URL(ogImage, SITE.url).toString();
@@ -58,6 +60,7 @@ const siteLd = [
   },
 ];
 
+const path = Astro.url.pathname;
 const qr = await qrSvg(`${SITE.url}/app/`);
 ---
 
@@ -109,20 +112,21 @@ const qr = await qrSvg(`${SITE.url}/app/`);
     <a class="skip" href="#main">Skip to content</a>
     {showSummer && (
       <a class="summer-strip" href="/summer/?s=site" data-summer-strip>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#ffe58a" /><g stroke="#ff9f43" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" /></g></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#0b1b33" /><g stroke="#0b1b33" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" /></g></svg>
         <span><span class="long">Summer offer: a free month of Jib with code</span><span class="short">Free month of Jib, code</span> <strong>SUMMER</strong></span>
         <span class="go">Get it</span>
       </a>
     )}
-    <header class="site-header">
+    <header class:list={['site-header', over && 'is-over']} data-tone={over} data-logo={over}>
       <div class="wrap bar">
         <a class="brand" href="/" aria-label="Jib home">
-          <Logo size={34} color="#ffffff" />
+          <Logo size={32} color="currentColor" />
         </a>
         <nav aria-label="Main">
-          <a href="/guides/">Guides</a>
-          <a href="/tools/">Free tools</a>
-          <a href="/app/" class="btn btn-primary nav-cta" data-get-app>Get the app</a>
+          <a href="/#what-jib-does" class="nav-what">What Jib does</a>
+          <a href="/guides/" aria-current={path.startsWith('/guides/') ? 'page' : undefined}>Guides</a>
+          <a href="/tools/" aria-current={path.startsWith('/tools/') ? 'page' : undefined}>Free tools</a>
+          <a href="/app/" class="btn btn-primary nav-cta" data-get-app>Get Jib</a>
         </nav>
       </div>
     </header>
@@ -133,30 +137,34 @@ const qr = await qrSvg(`${SITE.url}/app/`);
 
     <footer class="site-footer">
       <div class="wrap foot">
-        <div>
+        <div class="foot-brand">
           <a class="brand" href="/" aria-label="Jib home"><Logo size={40} color="#ffffff" /></a>
-          <p class="muted">{SITE.tagline} The DIY and home maintenance app that tells you what you can legally DIY, what to buy, and what it'll cost.</p>
+          <p class="foot-line">{SITE.tagline}</p>
+          <p class="muted">Take a photo of the job. Jib tells you what it is, whether you can do it yourself, what it costs and where to start.</p>
         </div>
         <div>
           <h2>Guides</h2>
           <a href="/guides/diy-legal/">Can I legally DIY it?</a>
           <a href="/guides/council-approval/">Council approval</a>
+          <a href="/guides/how-to/">How to fix it</a>
           <a href="/guides/materials/">Materials lists</a>
-          <a href="/guides/home-maintenance/">Home maintenance checklist</a>
-          <a href="/guides/features/">Jib features, explained</a>
+          <a href="/guides/home-maintenance/">Home maintenance</a>
+          <a href="/guides/">All guides</a>
+        </div>
+        <div>
+          <h2>Free tools</h2>
           <a href="/tools/diy-legality-checker/">DIY legality checker</a>
+          <a href="/tools/paint-calculator/">Paint calculator</a>
           <a href="/tools/bathroom-floor-calculator/">Bathroom floor calculator</a>
-          <a href="/tools/">All free DIY tools</a>
+          <a href="/tools/">All free tools</a>
         </div>
         <div>
           <h2>Jib</h2>
           <a href="/app/" data-get-app>Get the app</a>
+          <a href="/guides/features/">Jib features, explained</a>
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
           <a href="/feedback/">Send feedback</a>
-          <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-          <a href="/delete-account/">Delete your account</a>
         </div>
       </div>
       <div class="wrap findon">
@@ -176,9 +184,10 @@ const qr = await qrSvg(`${SITE.url}/app/`);
         </ul>
       </div>
       <div class="wrap fine">
-        <p class="muted">
-          Guides are general information, not legal or professional advice. Rules change and vary by council, always confirm with your state regulator or council before starting work. © {new Date().getFullYear()} Jib.
+        <p>
+          Guides are general information, not legal or professional advice. Rules change and vary by council, so always confirm with your state regulator or council before you start.
         </p>
+        <p class="legal"><span>© {new Date().getFullYear()} Jib</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/delete-account/">Delete your account</a></p>
       </div>
     </footer>
 
@@ -235,9 +244,8 @@ const qr = await qrSvg(`${SITE.url}/app/`);
         gap: 4px 10px;
         min-height: 44px;
         padding: 8px 16px;
-        background: linear-gradient(90deg, rgba(255, 229, 138, 0.16), rgba(255, 159, 67, 0.16));
-        border-bottom: 1px solid rgba(255, 229, 138, 0.25);
-        color: #fff3cf;
+        background: #ffe58a;
+        color: #0b1b33;
         font-size: 0.9rem;
         line-height: 1.35;
         text-align: center;
@@ -249,12 +257,12 @@ const qr = await qrSvg(`${SITE.url}/app/`);
         flex: none;
       }
       .summer-strip strong {
-        color: #ffe58a;
-        letter-spacing: 0.05em;
+        color: inherit;
+        letter-spacing: 0.03em;
       }
       .summer-strip .go {
-        font-weight: 700;
-        color: #ffc95c;
+        font-weight: 600;
+        color: inherit;
         text-decoration: underline;
         text-underline-offset: 3px;
       }
@@ -282,112 +290,178 @@ const qr = await qrSvg(`${SITE.url}/app/`);
         }
       }
       .summer-strip:hover {
-        color: #fff;
+        color: #0b1b33;
+        background: #ffedab;
       }
       .site-header {
         position: sticky;
         top: 0;
         z-index: 50;
-        background: rgba(14, 24, 36, 0.86);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border-bottom: 1px solid var(--border);
+        height: 72px;
+        color: #fff;
+        background: rgba(2, 13, 28, 0.94);
+        backdrop-filter: blur(16px) saturate(1.3);
+        -webkit-backdrop-filter: blur(16px) saturate(1.3);
+        transition: color 0.35s ease, background-color 0.35s ease;
+      }
+      /* Over an opening photo the header is just words on the picture, until the page scrolls past it. */
+      .site-header.is-over {
+        margin-bottom: -72px;
+      }
+      .site-header.is-over:not([data-past]) {
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      .site-header.is-over[data-tone='light'] {
+        color: #0b1b33;
+      }
+      .site-header.is-over[data-logo='light'] :global(.jib-logo img) {
+        filter: brightness(0) saturate(100%) invert(9%) sepia(29%) saturate(2400%) hue-rotate(185deg);
+      }
+      .site-header :global(.jib-logo img) {
+        transition: filter 0.35s ease;
+      }
+      .site-header.is-over[data-tone='light'] .nav-cta {
+        background: #0b1b33;
+        color: #fff;
       }
       .bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        height: 64px;
+        height: 72px;
       }
       .brand {
         display: inline-flex;
         align-items: center;
         min-height: 44px;
-        color: #fff;
+        color: inherit;
       }
       nav {
         display: flex;
         align-items: center;
-        gap: 18px;
+        gap: 30px;
       }
       nav a:not(.btn) {
-        color: var(--text);
+        position: relative;
+        color: inherit;
         text-decoration: none;
-        font-weight: 600;
-        font-size: 0.95rem;
+        font-weight: 500;
+        font-size: 1rem;
+        letter-spacing: -0.015em;
         /* A 44 px tall tap area with no visible change (DESIGN.md, 44 taps). */
         display: inline-flex;
         align-items: center;
         min-height: 44px;
       }
-      nav a:not(.btn):hover {
-        color: #fff;
+      nav a:not(.btn)::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 8px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+      }
+      nav a:not(.btn):hover::after,
+      nav a[aria-current]::after {
+        transform: scaleX(1);
       }
       .nav-cta {
         min-height: 44px;
-        padding: 0 16px;
-        font-size: 0.92rem;
+        padding: 0 20px;
+        font-size: 0.98rem;
+        transition: background-color 0.35s ease, color 0.35s ease, transform 0.12s ease;
       }
-      @media (max-width: 560px) {
-        .hide-sm {
-          display: none;
+      @media (max-width: 720px) {
+        .site-header,
+        .bar {
+          height: 64px;
+        }
+        .site-header.is-over {
+          margin-bottom: -64px;
+        }
+        /* One Get Jib button at a time: where the sticky bar does that job, the header has room for the third link. */
+        :global(body:has(.mobile-cta)) .nav-cta,
+        :global(body:not(:has(.mobile-cta))) .nav-what {
+          display: none !important;
         }
         nav {
-          gap: 12px;
+          gap: 16px;
         }
         nav a:not(.btn) {
-          font-size: 0.88rem;
+          font-size: 0.95rem;
+        }
+        .nav-cta {
+          padding: 0 16px;
+          font-size: 0.95rem;
         }
       }
       .site-footer {
-        margin-top: 96px;
-        border-top: 1px solid var(--border);
-        background: var(--bg-2);
-        padding: 48px 0 24px;
+        margin-top: var(--section);
+        background: #010812;
+        padding: 72px 0 32px;
       }
       .foot {
         display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 28px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 40px 24px;
       }
-      @media (min-width: 720px) {
+      .foot-brand {
+        grid-column: 1 / -1;
+      }
+      .foot-line {
+        margin: 18px 0 10px;
+        max-width: 18ch;
+        font-size: 1.6rem;
+        font-weight: 530;
+        line-height: 1.12;
+        letter-spacing: -0.045em;
+        color: var(--ink);
+      }
+      .foot-brand .muted {
+        max-width: 38ch;
+        margin: 0;
+      }
+      @media (min-width: 960px) {
         .foot {
-          grid-template-columns: 2fr 1fr 1fr;
+          grid-template-columns: 1.9fr 1fr 1.1fr 1fr;
+        }
+        .foot-brand {
+          grid-column: auto;
         }
       }
-      .foot h2 {
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        margin: 0 0 12px;
-        color: var(--dim);
+      .foot h2,
+      .findon h2 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--ink);
       }
-      /* 44 px tall rows, the same rhythm as before (DESIGN.md, 44 taps). */
+      /* 44 px tall rows on a phone (DESIGN.md, 44 taps). */
       .foot a:not(.brand) {
         display: flex;
         align-items: center;
         min-height: 44px;
-        color: var(--text);
+        color: #b4c4d8;
         text-decoration: none;
+      }
+      @media (min-width: 960px) {
+        .foot a:not(.brand) {
+          min-height: 36px;
+        }
       }
       .foot a:not(.brand):hover {
         color: #fff;
       }
-      .foot p {
-        max-width: 40ch;
-        margin-top: 14px;
-      }
       .findon {
-        margin-top: 32px;
-        padding-top: 20px;
-        border-top: 1px solid var(--border);
-      }
-      .findon h2 {
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        margin: 0 0 12px;
-        color: var(--dim);
+        margin-top: 48px;
       }
       .findon ul {
         list-style: none;
@@ -397,31 +471,55 @@ const qr = await qrSvg(`${SITE.url}/app/`);
         flex-wrap: wrap;
         gap: 8px;
       }
+      .findon li {
+        margin: 0;
+      }
       .findon a {
         display: inline-flex;
         align-items: center;
         min-height: 44px;
-        padding: 0 14px;
+        padding: 0 15px;
         border-radius: 999px;
-        font-size: 0.82rem;
-        color: var(--text);
+        font-size: 0.9rem;
+        color: #b4c4d8;
         text-decoration: none;
-        background: rgba(115, 170, 255, 0.1);
-        border: 1px solid rgba(115, 170, 255, 0.45);
+        background: rgba(115, 170, 255, 0.09);
       }
       .findon a:hover {
         color: #fff;
-        border-color: #73aaff;
+        background: rgba(115, 170, 255, 0.18);
       }
       .fine {
-        margin-top: 24px;
-        font-size: 0.85rem;
+        margin-top: 44px;
+        font-size: 0.92rem;
+        color: #8fa3ba;
+      }
+      .fine p {
+        max-width: 78ch;
+        margin: 0;
+      }
+      .fine .legal {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0 24px;
+        margin-top: 10px;
+      }
+      .fine .legal a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .fine .legal a:hover {
+        color: #fff;
       }
       .get-app {
         width: min(420px, calc(100vw - 32px));
-        border: 1px solid var(--border);
-        border-radius: 22px;
-        background: var(--bg-2);
+        border: 0;
+        border-radius: 28px;
+        background: #0a1f38;
         color: var(--text);
         padding: 28px 24px 24px;
         text-align: center;
@@ -432,7 +530,9 @@ const qr = await qrSvg(`${SITE.url}/app/`);
       }
       .get-app h2 {
         margin: 0 0 8px;
-        font-size: 1.4rem;
+        font-size: 1.7rem;
+        font-weight: 560;
+        letter-spacing: -0.045em;
       }
       .get-app :global(.stores) {
         justify-content: center;

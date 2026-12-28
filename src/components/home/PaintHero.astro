@@ -1,0 +1,256 @@
+---
+// The home page opens on the job itself: a living room wall with four paint
+// patches nobody ever painted over. Scroll and the wall gets painted, strip by
+// strip, until the whole page is that navy. Everything important (the line, what
+// Jib is, the button) is there before anything moves.
+import { getImage } from 'astro:assets';
+import StoreButtons from '../StoreButtons.astro';
+import GetJib from '../GetJib.astro';
+import Rating from '../Rating.astro';
+import wall from '../../assets/home/wall.jpg';
+import painted from '../../assets/home/painted.jpg';
+import wallPhone from '../../assets/home/wall-phone.jpg';
+import paintedPhone from '../../assets/home/painted-phone.jpg';
+
+const set = async (src: ImageMetadata, widths: number[], format: 'avif' | 'webp', quality: number) =>
+  (await Promise.all(widths.map(async (w) => `${(await getImage({ src, format, width: w, quality })).src} ${w}w`))).join(', ');
+const wide = [1280, 1800, 2560];
+const tall = [480, 780, 925];
+const pics = {
+  wall: { wide: await set(wall, wide, 'avif', 52), tall: await set(wallPhone, tall, 'avif', 52), fallback: (await getImage({ src: wall, format: 'webp', width: 1800, quality: 74 })).src },
+  painted: { wide: await set(painted, wide, 'avif', 52), tall: await set(paintedPhone, tall, 'avif', 52), fallback: (await getImage({ src: painted, format: 'webp', width: 1800, quality: 74 })).src },
+};
+const STRIPS = 7;
+---
+
+<section class="hero" data-paint>
+  <div class="pin">
+    <picture class="shot">
+      <source media="(max-width: 899px)" srcset={pics.wall.tall} sizes="100vw" type="image/avif" />
+      <source srcset={pics.wall.wide} sizes="100vw" type="image/avif" />
+      <img src={pics.wall.fallback} alt="A living room wall with four blue paint samples on it, never painted over" width="2720" height="1530" fetchpriority="high" />
+    </picture>
+
+    <div class="wrap copy">
+      <h1>You know<br />the one.</h1>
+      <p class="plain">Jib. For the jobs you’ve been meaning to do.</p>
+    </div>
+
+    <div class="painted" aria-hidden="true">
+      <picture class="shot">
+        <source media="(max-width: 899px)" srcset={pics.painted.tall} sizes="100vw" type="image/avif" />
+        <source srcset={pics.painted.wide} sizes="100vw" type="image/avif" />
+        <img src={pics.painted.fallback} alt="" width="2720" height="1530" decoding="async" />
+      </picture>
+      <div class="wrap copy">
+        <p class="h1">Sorted.<br />Next?</p>
+        <p class="plain">That’s one off the list.</p>
+      </div>
+    </div>
+
+    {/* The button never gets painted over. The two hidden lines hold its place under the words. */}
+    <div class="wrap copy top">
+      <div class="hold-place" aria-hidden="true"><p class="h1">You know<br />the one.</p><p class="plain">Jib. For the jobs you’ve been meaning to do.</p></div>
+      <div class="act">
+        <GetJib campaign="home" placement="hero" class="only-phone hero-getjib" />
+        <div class="only-wide"><StoreButtons campaign="home" size="lg" /></div>
+        <Rating class="hero-rating" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ STRIPS }}>
+  // One number, 0 to 1, for how much of the wall is painted. Each strip starts
+  // a little after the one before it, the way a person works along a wall.
+  const hero = document.querySelector('[data-paint]');
+  const layer = hero.querySelector('.painted');
+  const header = document.querySelector('.site-header');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const draw = (p) => {
+    const y = [];
+    for (let i = 0; i < STRIPS; i++) {
+      const start = (i / STRIPS) * 0.62;
+      const t = Math.min(1, Math.max(0, (p - start) / 0.38));
+      y.push(`${-1 + (i / (STRIPS - 1)) * 102}% ${100 - t * 100}%`);
+    }
+    layer.style.maskPosition = layer.style.webkitMaskPosition = y.join(',');
+    layer.style.visibility = p > 0.002 ? 'visible' : 'hidden';
+  };
+  let queued = false;
+  const tick = () => {
+    queued = false;
+    const box = hero.getBoundingClientRect();
+    const run = box.height - innerHeight;
+    const p = still.matches || run <= 0 ? 0 : Math.min(1, Math.max(0, -box.top / (run * 0.86)));
+    if (box.bottom > -50) draw(p);
+    // The header's words follow the wall behind them, then it gets its own navy.
+    if (header) {
+      const past = box.bottom < 100;
+      header.toggleAttribute('data-past', past);
+      // The logo sits on the first strip, the links on the last few.
+      header.dataset.logo = p > 0.1 ? 'dark' : 'light';
+      header.dataset.tone = p > 0.52 ? 'dark' : 'light';
+    }
+    hero.toggleAttribute('data-first', p > 0.2);
+    hero.toggleAttribute('data-half', p > 0.42);
+  };
+  const ask = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(tick);
+    }
+  };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  still.addEventListener('change', ask);
+  tick();
+</script>
+
+<style define:vars={{ strips: STRIPS }}>
+  .hero {
+    position: relative;
+    height: 185svh;
+    background: var(--wall);
+    color: var(--navy);
+  }
+  .pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+    background: #cfc8bc;
+  }
+  .shot,
+  .shot img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .shot img {
+    object-fit: cover;
+    object-position: 22% 62%;
+  }
+  .painted {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    color: #fff;
+    /* Seven roller strips: public/images/roller.webp is solid at the top, a dry
+       streaky edge in the middle, clear below. The script slides each one down. */
+    --tile: calc(100% / var(--strips) + 1.4%) 230%;
+    -webkit-mask-image: url(/images/roller.webp), url(/images/roller.webp), url(/images/roller.webp), url(/images/roller.webp), url(/images/roller.webp), url(/images/roller.webp), url(/images/roller.webp);
+    mask-image: url(/images/roller.webp), url(/images/roller.webp), url(/images/roller.webp), url(/images/roller.webp), url(/images/roller.webp), url(/images/roller.webp), url(/images/roller.webp);
+    -webkit-mask-size: var(--tile);
+    mask-size: var(--tile);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    pointer-events: none;
+  }
+  .copy {
+    position: relative;
+    height: 100%;
+    padding-top: clamp(110px, 17svh, 190px);
+  }
+  h1,
+  .h1 {
+    margin: 0;
+    font-size: min(12vw, 24svh, 15rem);
+    font-weight: 560;
+    letter-spacing: -0.068em;
+    line-height: 0.86;
+    color: inherit;
+    text-wrap: nowrap;
+    /* Optical: the Y starts where the words under it start. */
+    margin-left: -0.012em;
+  }
+  .plain {
+    margin: clamp(20px, 3.6svh, 36px) 0 0;
+    font-size: clamp(1.25rem, 2.1vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+  }
+  .act {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 26px;
+    margin-top: clamp(20px, 3.4svh, 34px);
+    position: relative;
+    z-index: 3;
+  }
+  .copy.top {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hold-place {
+    visibility: hidden;
+  }
+  .act {
+    pointer-events: auto;
+  }
+  @media (max-width: 899px) {
+    .hero {
+      height: 165svh;
+    }
+    .pin {
+      min-height: 600px;
+    }
+    .shot img {
+      object-fit: cover;
+      object-position: 50% 0;
+      /* Always at least as wide as the phone, from the top, so the patches sit under the button. */
+      height: max(100%, 240vw);
+    }
+    .copy {
+      padding-top: 104px;
+    }
+    h1,
+    .h1 {
+      font-size: min(21.5vw, 8.4rem);
+      line-height: 0.88;
+    }
+    .plain {
+      margin-top: 16px;
+      font-size: clamp(1.12rem, 5.05vw, 1.5rem);
+    }
+    .act {
+      margin-top: 16px;
+      gap: 10px 16px;
+    }
+  }
+  :global(.hero .rating),
+  :global(.hero .rating *) {
+    color: var(--navy);
+    font-weight: 500;
+  }
+  /* The stars need the wall's dark to be yellow; on the pale wall they are the page's navy. */
+  :global(.hero .rating .stars) {
+    color: #0b1b33;
+  }
+  :global(.hero:not([data-first]) .hero-getjib),
+  :global(.hero:not([data-first]) .hero-getjib:hover) {
+    background: #0b1b33;
+    color: #fff;
+  }
+  :global(.hero:not([data-first]) .hero-getjib .getjib-sub) {
+    color: rgba(255, 255, 255, 0.78);
+  }
+  :global(.hero[data-half] .rating),
+  :global(.hero[data-half] .rating *) {
+    color: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero {
+      height: auto;
+    }
+    .pin {
+      position: relative;
+    }
+  }
+</style>

@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import { HUBS } from '../../config';
+import { guideUrl } from '../../lib/guides';
+const all = await getCollection('guides');
+// The three newest guides with a photo.
+const newest = all
+  .filter((g) => !g.data.pillar && g.data.image)
+  .sort((a, b) => b.data.published.getTime() - a.data.published.getTime() || a.data.order - b.data.order)
+  .slice(0, 3);
+// Direct links to the guides Google has started showing in search.
+const popular = [
+  { href: '/guides/diy-legal/can-i-replace-a-tap-myself/', title: 'How to change a tap washer, and is it legal?' },
+  { href: '/guides/council-approval/fence-height-without-council-approval/', title: 'How high can a fence be without council approval?' },
+  { href: '/guides/council-approval/shed-without-council-approval/', title: 'How big can a shed be without council approval?' },
+  { href: '/guides/council-approval/deck-council-approval-nsw/', title: 'Do you need council approval for a deck or pergola in NSW?' },
+  { href: '/guides/materials/timber-deck-materials-list/', title: 'Timber deck materials list, joist sizes included' },
+];
+---
+
+<section class="wrap guides" aria-labelledby="guides-title">
+  <div class="head">
+    <h2 class="display" id="guides-title">Look it up first.</h2>
+    <p class="lead">{Math.floor(all.length / 10) * 10}-odd guides, free to read. Each one names the regulator or standard behind it and the day we last checked.</p>
+  </div>
+  <div class="new">
+    {
+      newest.map((g) => (
+        <a class="g" href={guideUrl(g)}>
+          <img src={g.data.image} alt="" width="1376" height="768" loading="lazy" decoding="async" />
+          <strong>{g.data.title}</strong>
+        </a>
+      ))
+    }
+  </div>
+  <div class="cols">
+    <nav aria-label="Guides by topic">
+      <h3>By topic</h3>
+      <ul>{Object.entries(HUBS).map(([key, hub]) => <li><a href={`/guides/${key}/`}>{hub.title}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Popular guides">
+      <h3>People keep asking</h3>
+      <ul>{popular.map((p) => <li><a href={p.href}>{p.title}</a></li>)}</ul>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .guides {
+    margin-top: var(--section);
+  }
+  .head {
+    display: grid;
+    gap: 20px;
+  }
+  .new {
+    display: grid;
+    gap: 28px 20px;
+    margin: clamp(32px, 4vw, 56px) 0;
+  }
+  .g {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .g img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+  .g strong {
+    display: block;
+    margin-top: 14px;
+    font-size: 1.2rem;
+    font-weight: 560;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  .g:hover strong,
+  .cols a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  .cols {
+    display: grid;
+    gap: 36px;
+  }
+  .cols h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--dim);
+  }
+  .cols ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .cols li {
+    margin: 0;
+  }
+  .cols a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 7px 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  @media (max-width: 759px) {
+    .new {
+      gap: 14px;
+    }
+    .g {
+      display: grid;
+      grid-template-columns: 116px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .g img {
+      aspect-ratio: 1.2;
+      border-radius: 14px;
+    }
+    .g strong {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+  }
+  @media (min-width: 760px) {
+    .new {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .cols {
+      grid-template-columns: 1fr 1.6fr;
+      gap: 64px;
+    }
+  }
+  @media (min-width: 900px) {
+    .head {
+      grid-template-columns: 1.1fr 1fr;
+      align-items: end;
+      gap: 60px;
+    }
+  }
+</style>

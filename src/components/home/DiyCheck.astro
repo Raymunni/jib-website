@@ -1,0 +1,157 @@
+---
+// The free legality checker, working right on the home page: pick a state and
+// four everyday jobs answer. Same data as /tools/diy-legality-checker/.
+import data from '../../data/legality.json';
+type V = { v: 'diy' | 'licensed' | 'depends' };
+const verdicts = data.verdicts as Record<string, Record<string, V>>;
+const states = (data.states as { code: string; name: string }[]).map((s) => s.code);
+const order = ['QLD', 'NSW', 'VIC', 'WA', 'SA', 'TAS', 'ACT', 'NT'].filter((c) => states.includes(c));
+const jobs = [
+  { id: 'tap-washer', name: 'Change a tap washer' },
+  { id: 'power-point', name: 'Replace a power point' },
+  { id: 'whole-tap', name: 'Swap the whole tap' },
+  { id: 'regrout', name: 'Regrout the shower' },
+];
+const say = { diy: 'You can do it', licensed: 'Licensed tradie', depends: 'Check first' } as const;
+const look = (job: string, st: string) => (verdicts[job][st] || verdicts[job].default).v;
+const table = Object.fromEntries(order.map((st) => [st, jobs.map((j) => look(j.id, st))]));
+const first = 'QLD';
+---
+
+<section class="wrap check" aria-labelledby="check-title" data-check={JSON.stringify(table)}>
+  <div class="note">
+    <div class="ask">
+      <h2 class="display" id="check-title">Are you even allowed to?</h2>
+      <p>It changes at the border. Pick your state.</p>
+      <div class="states" role="group" aria-label="Your state or territory">
+        {order.map((st) => <button type="button" data-st={st} aria-pressed={st === first ? 'true' : 'false'}>{st}</button>)}
+      </div>
+    </div>
+    <div class="out">
+      <ul aria-live="polite">
+        {jobs.map((j, i) => { const v = look(j.id, first); return <li><span>{j.name}</span><b data-v={v}>{say[v]}</b></li>; })}
+      </ul>
+      <a class="btn go" href={`/tools/diy-legality-checker/?state=${first}`}>Check {data.jobs.length} jobs in {first}</a>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ say, total: data.jobs.length }}>
+  const root = document.querySelector('[data-check]');
+  const table = JSON.parse(root.dataset.check);
+  const cells = root.querySelectorAll('li b');
+  const go = root.querySelector('.go');
+  root.querySelector('.states').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    root.querySelectorAll('.states button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const st = b.dataset.st;
+    table[st].forEach((v, i) => {
+      cells[i].dataset.v = v;
+      cells[i].textContent = say[v];
+    });
+    go.href = `/tools/diy-legality-checker/?state=${st}`;
+    go.textContent = `Check ${total} jobs in ${st}`;
+    if (window.jibTrack) window.jibTrack('tool_use', { tool: 'home-state-check' });
+  });
+</script>
+
+<style>
+  .check {
+    margin-top: var(--section);
+  }
+  /* The blue note, once, at the size of a wall. */
+  .note {
+    display: grid;
+    gap: 34px;
+    padding: 34px 24px 28px;
+    border-radius: 28px;
+    background: var(--note);
+    color: var(--navy);
+  }
+  .note .display {
+    color: inherit;
+    font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  }
+  .ask p {
+    margin: 18px 0 0;
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    letter-spacing: -0.02em;
+  }
+  .states {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    max-width: 420px;
+    margin-top: 24px;
+  }
+  .states button {
+    min-height: 48px;
+    border: 0;
+    border-radius: 14px;
+    font: 600 1rem/1 var(--font);
+    letter-spacing: -0.01em;
+    color: var(--navy);
+    background: rgba(255, 255, 255, 0.42);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .states button:hover {
+    background: rgba(255, 255, 255, 0.7);
+  }
+  .states button[aria-pressed='true'] {
+    color: #fff;
+    background: var(--navy);
+  }
+  .states button:focus-visible,
+  .note .go:focus-visible {
+    outline-color: var(--navy);
+  }
+  .out ul {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+  }
+  .out li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 62px;
+    margin: 0;
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    border-top: 1px solid rgba(11, 27, 51, 0.16);
+  }
+  .out li:first-child {
+    border-top: 0;
+  }
+  .out b {
+    flex: none;
+    font-weight: 600;
+    color: #0b5a2e;
+  }
+  .out b[data-v='licensed'] {
+    color: #a01313;
+  }
+  .out b[data-v='depends'] {
+    color: #6b4200;
+  }
+  .note .go {
+    background: var(--navy);
+    color: #fff;
+  }
+  .note .go:hover {
+    background: #17304f;
+  }
+  @media (min-width: 900px) {
+    .note {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+      gap: 72px;
+      padding: 60px;
+      border-radius: 36px;
+    }
+  }
+</style>

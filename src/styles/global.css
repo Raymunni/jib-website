@@ -27,9 +27,18 @@
   --danger: #ff5a52;
   --radius: 16px;
   --radius-sm: 10px;
-  --max: 1120px;
+  --max: 1200px;
   --prose: 70ch;
-  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* One typeface: Outfit, tight for headings and easy for reading. Caveat is only ever the pen. */
+  --font: 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* The colours the wall is painted on the home page. */
+  --wall: #22324a;
+  --navy: #0b1b33;
+  --note: #a9d0ff;
+  --lift: #071a30;
+  --hair: rgba(169, 208, 255, 0.14);
+  --gutter: 20px;
+  --section: clamp(84px, 11vw, 160px);
   color-scheme: dark;
 }
 
@@ -50,7 +59,8 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.65;
+  font-weight: 400;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   /* Long words and links wrap instead of widening the page, and nothing
      can make a phone scroll sideways. */
@@ -78,25 +88,29 @@ h2,
 h3,
 h4 {
   color: var(--ink);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2rem, 5vw, 3.1rem);
-  font-weight: 800;
-  margin: 0 0 0.5em;
+  font-size: clamp(2.35rem, 5.4vw, 4rem);
+  font-weight: 560;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+  margin: 0 0 0.45em;
 }
 
 h2 {
-  font-size: clamp(1.45rem, 3vw, 1.85rem);
-  font-weight: 750;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 560;
   margin: 2.2em 0 0.6em;
 }
 
 h3 {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   margin: 1.8em 0 0.5em;
 }
 
@@ -112,12 +126,42 @@ li {
 
 strong {
   color: var(--ink);
+  font-weight: 600;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 .wrap {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 var(--gutter);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+
+/* The big lines: section openers on the home page and page titles. */
+.display {
+  margin: 0;
+  font-size: clamp(2.4rem, 6.2vw, 5rem);
+  font-weight: 560;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  color: var(--ink);
+}
+
+.lead {
+  margin: 0;
+  font-size: clamp(1.12rem, 1.6vw, 1.35rem);
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  color: #c3d2e4;
+  max-width: 46ch;
 }
 
 .skip {
@@ -144,8 +188,9 @@ strong {
   min-height: 48px;
   padding: 0 22px;
   border-radius: 999px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1rem;
+  letter-spacing: -0.015em;
   text-decoration: none;
   border: 1px solid transparent;
   cursor: pointer;
@@ -156,39 +201,32 @@ strong {
   transform: scale(0.98);
 }
 
-/* Blue glass, like the app's buttons: see-through blue inside a bright edge. */
+/* Jib blue is what you press (DESIGN.md, Colour): one solid button per view. */
 .btn-primary {
-  background: rgba(115, 170, 255, 0.2);
-  border-color: var(--accent);
-  border-width: 1.5px;
-  color: #fff;
-  box-shadow: 0 0 22px rgba(115, 170, 255, 0.18);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .btn-primary:hover {
-  background: rgba(115, 170, 255, 0.32);
-  color: #fff;
+  background: #97c1ff;
+  color: var(--on-accent);
 }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: var(--border);
+  background: rgba(169, 208, 255, 0.1);
   color: var(--ink);
 }
 
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(169, 208, 255, 0.18);
   color: var(--ink);
 }
 
 /* ---------- cards ---------- */
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px;
+  background: var(--lift);
+  border-radius: 20px;
+  padding: 24px;
 }
 
 .grid {
@@ -207,12 +245,11 @@ strong {
 }
 
 .eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
   color: var(--accent-2);
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 
 .muted {
@@ -280,7 +317,7 @@ strong {
   padding: 2px 9px;
   border-radius: 10px;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.4;
   /* Long verdicts wrap inside the chip rather than widening the table. */
   white-space: normal;
@@ -338,5 +375,18 @@ strong {
   }
   .btn:active {
     transform: none;
+  }
+}
+
+/* Phones get one button; computers keep both store badges. */
+.only-wide {
+  display: none;
+}
+@media (min-width: 900px) {
+  .only-phone {
+    display: none !important;
+  }
+  .only-wide {
+    display: block;
   }
 }
