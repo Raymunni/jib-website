@@ -49,6 +49,7 @@
   font-size: 1.35rem;
   font-weight: 560;
   letter-spacing: -0.035em;
+  word-spacing: 0.04em;
   color: var(--ink);
 }
 .calc .g2,
@@ -155,6 +156,7 @@
   font-size: 1.35rem;
   font-weight: 560;
   letter-spacing: -0.035em;
+  word-spacing: 0.04em;
 }
 .calc-page .results p {
   margin: 0 0 12px;
@@ -167,6 +169,7 @@
   font-size: clamp(2.5rem, 4.6vw, 3.7rem);
   font-weight: 560;
   letter-spacing: -0.06em;
+  word-spacing: 0.09em;
   line-height: 0.98;
   color: var(--ink);
 }

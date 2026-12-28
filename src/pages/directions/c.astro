@@ -74,8 +74,8 @@ import print from '../../assets/home/print.jpg';
   .street { position: relative; height: 100svh; min-height: 640px; overflow: hidden; color: #0b1b33; }
   .street :global(.st) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
   .street .wrap { position: relative; padding-top: clamp(104px, 15svh, 160px); }
-  h1 { margin: 0; font-size: min(11.2vw, 13rem); font-weight: 560; letter-spacing: -0.068em; line-height: 0.88; color: #0b1b33; }
-  .street p { margin: 20px 0 22px; font-size: clamp(1.15rem, 2vw, 1.8rem); font-weight: 500; letter-spacing: -0.035em; }
+  h1 { margin: 0; font-size: min(10.7vw, 12.4rem); font-weight: 560; letter-spacing: -0.068em; word-spacing: 0.09em; line-height: 0.88; color: #0b1b33; }
+  .street p { margin: 20px 0 22px; font-size: clamp(1.15rem, 2vw, 1.8rem); font-weight: 500; letter-spacing: -0.035em; word-spacing: 0.04em; }
   .go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
   .c :global(.street .rating), .c :global(.street .rating *) { color: #0b1b33; }
   .c :global(.getjib) { background: #0b1b33; color: #fff; }
@@ -83,8 +83,8 @@ import print from '../../assets/home/print.jpg';
   .day { background: linear-gradient(180deg, #262b33 0, #f0ddd6 130px, #e6ddea 18%, #b9d6f3 42%, #7fb4ea 66%, #2f6aae 84%, #0a2340 95%, var(--bg)); padding: clamp(150px, 18vw, 260px) 0 var(--section); color: #0b1b33; }
   .day .display { color: #0b1b33; max-width: 10em; }
   .h { display: grid; gap: 26px; align-items: center; margin-top: clamp(90px, 12vw, 180px); }
-  time { display: block; font-size: clamp(5rem, 13vw, 12rem); font-weight: 530; letter-spacing: -0.08em; line-height: 0.8; font-variant-numeric: tabular-nums; }
-  .h h3 { margin: 26px 0 0; font-size: clamp(1.6rem, 2.7vw, 2.5rem); font-weight: 560; letter-spacing: -0.05em; line-height: 1.05; color: inherit; max-width: 17em; }
+  time { display: block; font-size: clamp(5rem, 13vw, 12rem); font-weight: 530; letter-spacing: -0.08em; word-spacing: 0.09em; line-height: 0.8; font-variant-numeric: tabular-nums; }
+  .h h3 { margin: 26px 0 0; font-size: clamp(1.6rem, 2.7vw, 2.5rem); font-weight: 560; letter-spacing: -0.05em; word-spacing: 0.06em; line-height: 1.05; color: inherit; max-width: 17em; }
   .h p { margin: 14px 0 0; font-size: clamp(1.08rem, 1.4vw, 1.25rem); max-width: 36ch; line-height: 1.45; }
   .day :global(.pic) { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 28px; }
   .p { width: min(74%, 320px); justify-self: center; }
@@ -92,7 +92,7 @@ import print from '../../assets/home/print.jpg';
   .dusk { position: relative; margin: var(--section) 0 calc(var(--section) * -1); height: clamp(660px, 62vw, 960px); overflow: hidden; background: #1c5a9e; }
   .dusk :global(img) { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; min-width: 100%; max-width: none; object-fit: cover; object-position: 100% 100%; }
   .dusk .wrap { position: relative; padding-top: 80px; }
-  .dusk h2 { margin: 0 0 26px; font-size: min(9.4vw, 8.4rem); font-weight: 560; letter-spacing: -0.065em; line-height: 0.9; max-width: none; }
+  .dusk h2 { margin: 0 0 26px; font-size: min(9vw, 8rem); font-weight: 560; letter-spacing: -0.065em; word-spacing: 0.09em; line-height: 0.9; max-width: none; }
   @media (max-width: 899px) { h1 { font-size: 21.5vw; max-width: 5em; } .street :global(.st) { object-position: 0 100%; } }
   @media (min-width: 900px) {
     .h { grid-template-columns: 1.15fr 1fr; gap: 80px; }

@@ -90,6 +90,7 @@ h4 {
   color: var(--ink);
   line-height: 1.12;
   letter-spacing: -0.035em;
+  word-spacing: 0.04em;
   text-wrap: balance;
 }
 
@@ -97,6 +98,7 @@ h1 {
   font-size: clamp(2.35rem, 5.4vw, 4rem);
   font-weight: 560;
   letter-spacing: -0.05em;
+  word-spacing: 0.06em;
   line-height: 1.02;
   margin: 0 0 0.45em;
 }
@@ -148,9 +150,10 @@ p {
 /* The big lines: section openers on the home page and page titles. */
 .display {
   margin: 0;
-  font-size: clamp(2.4rem, 6.2vw, 5rem);
+  font-size: clamp(2.3rem, 6.2vw, 5rem);
   font-weight: 560;
   letter-spacing: -0.055em;
+  word-spacing: 0.06em;
   line-height: 0.98;
   color: var(--ink);
 }
