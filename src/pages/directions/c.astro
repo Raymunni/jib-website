@@ -1,5 +1,6 @@
 ---
 // DIRECTION C, "One Saturday". For comparison only: removed before this goes anywhere.
+import { SITE } from '../../config';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Phone from '../../components/Phone.astro';
@@ -26,7 +27,7 @@ import print from '../../assets/home/print.jpg';
       <Image src={street} alt="Three weatherboard houses on one street, from run down at dawn to finished at dusk" widths={[1400, 2200, 3061]} sizes="(max-width: 899px) 240vw, 100vw" format="webp" quality={80} loading="eager" class="st" />
       <div class="wrap">
         <h1>You know the one.</h1>
-        <p>Jib. For the jobs you’ve been meaning to do.</p>
+        <p>Jib. {SITE.tagline}</p>
         <div class="go"><GetJib campaign="home" placement="hero" class="only-phone" /><div class="only-wide"><StoreButtons campaign="home" size="lg" /></div><Rating /></div>
       </div>
     </section>

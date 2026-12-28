@@ -1,5 +1,6 @@
 ---
 // DIRECTION B, "The list". For comparison only: removed before this goes anywhere.
+import { SITE } from '../../config';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Phone from '../../components/Phone.astro';
@@ -43,7 +44,7 @@ const screens = [
       <div class="wrap">
         <h1>You know the one.</h1>
         <div class="under">
-          <p>Jib. For the jobs you’ve been meaning to do.</p>
+          <p>Jib. {SITE.tagline}</p>
           <div class="go"><GetJib campaign="home" placement="hero" class="only-phone" /><div class="only-wide"><StoreButtons campaign="home" size="lg" /></div><Rating /></div>
         </div>
         <ul class="list">

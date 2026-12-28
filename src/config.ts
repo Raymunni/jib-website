@@ -9,7 +9,8 @@ export const SITE = {
   alternateNames: ['Jib app', 'jibapp', 'Jib: DIY & Home Maintenance', 'Jib: Home Improvement Planner'],
   // The brand line (28 Dec 2026, jib_jobs/docs/brand-philosophy.md). 'You know the one.' always travels with it.
   line: 'You know the one.',
-  tagline: 'For the jobs you’ve been meaning to do.',
+  // The one place this line is set. Beside "You know the one." it is always one job, never jobs.
+  tagline: 'For the job you’ve been meaning to do.',
   description:
     'Jib is the home maintenance app for the jobs you’ve been meaning to do. Take a photo and it tells you what the job is, whether you can legally do it yourself, what it will cost and where to start.',
   email: 'ommybase@gmail.com',

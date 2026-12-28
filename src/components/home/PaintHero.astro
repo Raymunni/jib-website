@@ -3,6 +3,7 @@
 // patches nobody ever painted over. Scroll and the wall gets painted, strip by
 // strip, until the whole page is that navy. Everything important (the line, what
 // Jib is, the button) is there before anything moves.
+import { SITE } from '../../config';
 import { getImage } from 'astro:assets';
 import StoreButtons from '../StoreButtons.astro';
 import GetJib from '../GetJib.astro';
@@ -33,7 +34,7 @@ const STRIPS = 7;
 
     <div class="wrap copy">
       <h1>You know<br />the one.</h1>
-      <p class="plain">Jib. For the jobs you’ve been meaning to do.</p>
+      <p class="plain">Jib. {SITE.tagline}</p>
     </div>
 
     <div class="painted" aria-hidden="true">
@@ -50,7 +51,7 @@ const STRIPS = 7;
 
     {/* The button never gets painted over. The two hidden lines hold its place under the words. */}
     <div class="wrap copy top">
-      <div class="hold-place" aria-hidden="true"><p class="h1">You know<br />the one.</p><p class="plain">Jib. For the jobs you’ve been meaning to do.</p></div>
+      <div class="hold-place" aria-hidden="true"><p class="h1">You know<br />the one.</p><p class="plain">Jib. {SITE.tagline}</p></div>
       <div class="act">
         <GetJib campaign="home" placement="hero" class="only-phone hero-getjib" />
         <div class="only-wide"><StoreButtons campaign="home" size="lg" /></div>
