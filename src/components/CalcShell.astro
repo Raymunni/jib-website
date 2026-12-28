@@ -20,9 +20,10 @@ interface Props {
   ctaImage?: string;
   ctaImageAlt?: string;
   ctaShot?: string;
+  resultTitle?: string;
   faqs: { q: string; a: string }[];
 }
-const { title, description, heading, lede, path, appName, cta, ctaHeadline, ctaImage, ctaImageAlt, ctaShot, faqs } = Astro.props;
+const { title, description, heading, lede, path, appName, cta, ctaHeadline, ctaImage, ctaImageAlt, ctaShot, resultTitle = "You’ll need", faqs } = Astro.props;
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -55,7 +56,7 @@ const jsonLd = [
     </form>
 
     <section class="results" aria-live="polite">
-      <h2>You’ll need</h2>
+      <h2>{resultTitle}</h2>
       <p id="calc-summary"></p>
       <div id="calc-out"></div>
       <slot name="note" />

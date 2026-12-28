@@ -256,3 +256,6 @@
     margin: 0;
   }
 }
+.calc-page .results :focus-visible {
+  outline-color: var(--navy);
+}

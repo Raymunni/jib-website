@@ -5,8 +5,9 @@ import { SITE, STORES, anyStoreLive, iosUrl, androidUrl } from '../config';
 import { qrSvg } from '../lib/qr';
 import Rating from '../components/Rating.astro';
 import Phone from '../components/Phone.astro';
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import painted from '../assets/home/painted.jpg';
+import paintedPhone from '../assets/home/painted-phone.jpg';
 import appList from '../assets/home/app-list.png';
 
 const qr = await qrSvg(`${SITE.url}/app/`);
@@ -15,11 +16,23 @@ const routes = {
   ios: STORES.ios.live ? Object.fromEntries(campaigns.map((c) => [c, iosUrl(c)])) : null,
   android: STORES.android.live ? Object.fromEntries(campaigns.map((c) => [c, androidUrl(c)])) : null,
 };
+// The same painted wall as the home page, so it's already in the cache.
+const set = async (src: ImageMetadata, widths: number[]) =>
+  (await Promise.all(widths.map(async (w) => `${(await getImage({ src, format: 'avif', width: w, quality: 52 })).src} ${w}w`))).join(', ');
+const room = {
+  wide: await set(painted, [1280, 1800, 2560]),
+  tall: await set(paintedPhone, [480, 780, 925]),
+  fallback: (await getImage({ src: painted, format: 'webp', width: 1800, quality: 74 })).src,
+};
 ---
 
 <Base title="Get the Jib app" description="Get Jib for iPhone or Android. Take a photo of the job you’ve been meaning to do and see what it is, whether you can do it, what it costs and where to start." over="dark">
   <section class="get">
-    <Image src={painted} alt="" widths={[900, 1600, 2400]} sizes="(max-width: 899px) 220vw, 100vw" format="webp" quality={76} loading="eager" class="room" />
+    <picture>
+      <source media="(max-width: 899px)" srcset={room.tall} sizes="100vw" type="image/avif" />
+      <source srcset={room.wide} sizes="100vw" type="image/avif" />
+      <img src={room.fallback} alt="" width="2720" height="1530" fetchpriority="high" class="room" />
+    </picture>
     <div class="wrap cols">
       <div class="say">
         <h1>{anyStoreLive ? 'Get Jib on your phone.' : 'Jib is launching soon.'}</h1>
@@ -57,6 +70,14 @@ const routes = {
       <div class="ph"><Phone src={appList} alt="Jib’s home screen: six jobs at Our place, each with a photo and how long it takes" sizes="(max-width: 899px) 62vw, 350px" loading="eager" /></div>
     </div>
   </section>
+  <script is:inline>
+    (function () {
+      var h = document.querySelector('.site-header');
+      var set = function () { h.toggleAttribute('data-past', scrollY > 60); };
+      addEventListener('scroll', set, { passive: true });
+      set();
+    })();
+  </script>
 </Base>
 
 <script is:inline define:vars={{ routes }}>
@@ -84,7 +105,7 @@ const routes = {
     margin-bottom: calc(var(--section) * -1);
     background: #1b2a40;
   }
-  .get :global(.room) {
+  .room {
     position: absolute;
     inset: 0;
     width: 100%;

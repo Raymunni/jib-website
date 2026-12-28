@@ -86,11 +86,12 @@ const STRIPS = 7;
     if (box.bottom > -50) draw(p);
     // The header's words follow the wall behind them, then it gets its own navy.
     if (header) {
-      const past = box.bottom < 100;
+      // Solid as soon as the wall itself starts to move, so the words slide under it.
+      const past = box.bottom < innerHeight - 24;
       header.toggleAttribute('data-past', past);
       // The logo sits on the first strip, the links on the last few.
-      header.dataset.logo = p > 0.1 ? 'dark' : 'light';
-      header.dataset.tone = p > 0.52 ? 'dark' : 'light';
+      header.dataset.logo = past || p > 0.1 ? 'dark' : 'light';
+      header.dataset.tone = past || p > 0.52 ? 'dark' : 'light';
     }
     hero.toggleAttribute('data-first', p > 0.2);
     hero.toggleAttribute('data-half', p > 0.42);

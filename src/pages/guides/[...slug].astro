@@ -349,8 +349,15 @@ const jsonLd = [
     padding-left: 1.2em;
   }
   .toc a {
+    display: block;
+    padding: 6px 0;
     color: var(--text);
     text-decoration: none;
+  }
+  @media (max-width: 999px) {
+    .toc a {
+      padding: 11px 0;
+    }
   }
   .toc a:hover {
     color: #fff;
