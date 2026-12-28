@@ -1,5 +1,10 @@
 ---
-import Page from '../layouts/Page.astro';
+// The story is the founder's own (jib_jobs/docs/founder-story.md). Don't add to it.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Close from '../components/home/Close.astro';
+import MobileCta from '../components/MobileCta.astro';
+import boxes from '../assets/home/boxes.jpg';
 import { SITE } from '../config';
 
 const jsonLd = [
@@ -19,29 +24,141 @@ const jsonLd = [
 ];
 ---
 
-<Page title="About Jib" description="Who builds Jib, why it exists, and how we research and check the rules in our DIY guides.">
-  <h1>About Jib</h1>
+<Base title="About Jib" description="Jib started as one dad’s own to-do list for a new house. Who builds it, where the name comes from, and how we check the rules in our DIY guides." jsonLd={jsonLd}>
+  <div class="wrap top">
+    <h1>Half the list was in my head.</h1>
+    <div class="story">
+      <p class="lead">I’m Thomas. I live in Queensland, and our new home came with about a million jobs.</p>
+      <p>The jobs went into Google Tasks. The shopping was on a different list. The how-to was in a notes app, and behind that were hours and hours of YouTube. When I finished something I took a photo of it, and lost it in my gallery with everything else.</p>
+      <p>So I opened Paint and drew what I wanted instead: a photo of our house with the jobs on it, one space at a time. It took months to get from there to the app stores, and I’ve kept working on it ever since.</p>
+    </div>
+  </div>
 
-  <p>Jib is built by <strong>{SITE.author.name}</strong>, an independent developer in Queensland, Australia (ABN {SITE.abn}).</p>
+  <div class="wrap mid">
+    <Image src={boxes} alt="Moving boxes and a rolled up rug in an empty room, with the house keys on top" widths={[480, 896]} sizes="(max-width: 899px) 92vw, 520px" format="webp" quality={78} loading="lazy" />
+    <div>
+      <h2 class="display">Five minutes, one lap of the house.</h2>
+      <p class="lead">With a one-year-old and a full-time job, that’s about what I had. So I made it work like that. Walk around, take a photo of everything that’s bugging you, and let Jib put each one in the right room with the steps and the cost filled in.</p>
+    </div>
+  </div>
 
-  <p>
-    It started with a simple frustration: every home job begins with the same questions. <em>Can I do this myself? Am I even allowed to? What do I need to buy, and how much of it?</em> The answers were scattered across tradie blogs trying to sell a call-out, hardware-store guides that say “check your state’s rules”, and forum threads from 2014.
-  </p>
+  <div class="wrap name">
+    <p class="ko" lang="ko">집</p>
+    <div>
+      <h2 class="display">It means home.</h2>
+      <p class="lead">Jib is the Korean word for home. My wife is Korean.</p>
+    </div>
+  </div>
 
-  <p>
-    Jib puts the answers in one place. Photograph a job and the app drafts the steps, the materials list and a cost range, and flags the parts that need a licensed tradie. Then it keeps every job, shopping list and before-and-after photo organised by room.
-  </p>
+  <div class="wrap rules">
+    <div>
+      <h2 class="display">How the guides get written.</h2>
+      <p class="lead">Rules about your own house shouldn’t come from a forum.</p>
+    </div>
+    <dl>
+      <div><dt>Official sources first</dt><dd>Licensing and approval rules come from the state regulator, the legislation or the planning portal. Every guide lists them at the bottom.</dd></div>
+      <div><dt>Dated</dt><dd>Every guide shows the day its rules were last checked against those sources. Legal guides are checked again regularly.</dd></div>
+      <div><dt>Straight about the limits</dt><dd>When the answer is “you need a licensed tradie”, the guide says so.</dd></div>
+      <div><dt>Nobody pays to be in them</dt><dd>No sponsored products and no affiliate links. The only thing advertised on this site is Jib.</dd></div>
+      <div><dt>Wrong about something?</dt><dd>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with a link to the source and we’ll fix it.</dd></div>
+    </dl>
+  </div>
 
-  <h2>How we write our guides</h2>
-  <ul>
-    <li><strong>Official sources first.</strong> Rules about licensing and approvals come from the state regulator, the legislation or the official planning portal, and every guide lists those sources at the bottom.</li>
-    <li><strong>Dated.</strong> Every guide shows the date its rules were last checked against those sources. Legal guides are re-checked regularly.</li>
-    <li><strong>Honest about the limits.</strong> Where the answer is “you need a licensed tradie”, we say so plainly, even though it means you won’t do that part yourself.</li>
-    <li><strong>No paid placements.</strong> No sponsored products, no affiliate links, no ads.</li>
-  </ul>
+  <Close campaign="general" />
+  <p class="wrap abn">Jib is built by {SITE.author.name}, an independent developer in Queensland, Australia. ABN {SITE.abn}.</p>
+  <MobileCta campaign="general" />
+</Base>
 
-  <h2>Spotted a mistake?</h2>
-  <p>Rules change. If something on this site is out of date or wrong, please email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with a link to the source and we’ll fix it quickly.</p>
-
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd[0])} />
-</Page>
+<style>
+  .top {
+    display: grid;
+    gap: 34px;
+    padding-top: clamp(44px, 7vw, 104px);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(3.2rem, 8.4vw, 7.6rem);
+    letter-spacing: -0.068em;
+    line-height: 0.88;
+  }
+  .story p {
+    max-width: 52ch;
+    margin: 0 0 18px;
+  }
+  .story .lead {
+    color: #fff;
+  }
+  .mid {
+    display: grid;
+    gap: 34px;
+    margin-top: var(--section);
+    align-items: center;
+  }
+  .mid :global(img) {
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+    border-radius: 28px;
+  }
+  .display + .lead {
+    margin-top: 20px;
+  }
+  .name {
+    display: grid;
+    gap: 10px 60px;
+    margin-top: var(--section);
+    align-items: center;
+  }
+  .ko {
+    margin: 0;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    font-size: clamp(11rem, 30vw, 25rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--note);
+  }
+  .rules {
+    display: grid;
+    gap: 34px;
+    margin-top: var(--section);
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 26px;
+  }
+  dt {
+    font-size: 1.35rem;
+    font-weight: 560;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+  dd {
+    margin: 4px 0 0;
+    max-width: 56ch;
+    color: #b9c9dc;
+  }
+  .abn {
+    margin-top: 72px;
+    color: var(--dim);
+    font-size: 0.95rem;
+  }
+  @media (min-width: 900px) {
+    .top {
+      grid-template-columns: 1.35fr 1fr;
+      gap: 72px;
+      align-items: end;
+    }
+    .mid {
+      grid-template-columns: 1fr 1.15fr;
+      gap: 80px;
+    }
+    .name {
+      grid-template-columns: auto 1fr;
+    }
+    .rules {
+      grid-template-columns: 1fr 1.3fr;
+      gap: 80px;
+    }
+  }
+</style>

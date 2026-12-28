@@ -91,7 +91,7 @@ export const HUBS = {
   },
   features: {
     title: 'Jib features, explained',
-    blurb: 'How Jib works on real jobs: the AI Toolbox, the DIY-or-tradie verdict, photo-to-plan and more.',
+    blurb: 'How Jib works on real jobs: your inventory, the DIY or Tradie answer, photo-to-plan and more.',
   },
 } as const;
 

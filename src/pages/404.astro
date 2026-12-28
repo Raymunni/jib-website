@@ -1,8 +1,68 @@
 ---
-import Page from '../layouts/Page.astro';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import print from '../assets/home/print.jpg';
 ---
 
-<Page title="Page not found" description="This page doesn't exist." noindex>
-  <h1>That page doesn’t exist</h1>
-  <p>It may have moved. Try the <a href="/guides/">guides</a>, the <a href="/tools/diy-legality-checker/">DIY legality checker</a>, or the <a href="/">home page</a>.</p>
-</Page>
+<Base title="Page not found" description="This page doesn't exist." noindex>
+  <div class="wrap lost">
+    <div>
+      <h1>There’s nothing on this nail.</h1>
+      <p class="lead">That page doesn’t exist, or it’s moved. One of these is probably what you came for.</p>
+      <ul>
+        <li><a href="/guides/">All the guides</a></li>
+        <li><a href="/tools/diy-legality-checker/">Can I legally do it myself?</a></li>
+        <li><a href="/tools/">Free calculators</a></li>
+        <li><a href="/">What Jib is</a></li>
+      </ul>
+    </div>
+    <Image src={print} alt="A framed picture leaning on a hallway wall, under the empty nail it should be hanging from" widths={[480, 900, 1300]} sizes="(max-width: 899px) 92vw, 560px" format="webp" quality={78} loading="eager" />
+  </div>
+</Base>
+
+<style>
+  .lost {
+    display: grid;
+    gap: 40px;
+    padding-top: clamp(44px, 6vw, 84px);
+    align-items: center;
+  }
+  h1 {
+    margin: 0 0 0.3em;
+    font-size: clamp(2.9rem, 7vw, 6rem);
+    letter-spacing: -0.065em;
+    line-height: 0.92;
+  }
+  ul {
+    list-style: none;
+    margin: 26px 0 0;
+    padding: 0;
+  }
+  li {
+    margin: 0;
+  }
+  li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 50px;
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: #fff;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .lost :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 28px;
+  }
+  @media (min-width: 900px) {
+    .lost {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 72px;
+    }
+  }
+</style>

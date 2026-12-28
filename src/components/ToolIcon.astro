@@ -8,39 +8,9 @@ interface Props {
 }
 const { name, size = 72 } = Astro.props;
 
-const palette: Record<string, [string, string]> = {
-  checker: ['#2e9d57', '#1d6b3b'],
-  bathroom: ['#2f8fd8', '#1f5f9e'],
-  units: ['#8a4bff', '#4b2fb8'],
-  paint: ['#ff38d1', '#a3198a'],
-  concrete: ['#8a96a8', '#566173'],
-  soil: ['#b07a3c', '#7a4f22'],
-  fence: ['#c9933f', '#8e6424'],
-  walltile: ['#26a6a6', '#16706f'],
-  plaster: ['#9aa7bd', '#5d6b84'],
-  decking: ['#b8793d', '#7d4d21'],
-  stairs: ['#f08a3c', '#b35a17'],
-  roof: ['#d9534f', '#98312e'],
-  planner: ['#73aaff', '#244fa8'],
-  raintank: ['#3aa0e0', '#1c6aa3'],
-  // Feature icons (home page)
-  snap: ['#73aaff', '#244fa8'],
-  steps: ['#8a4bff', '#4b2fb8'],
-  cart: ['#f08a3c', '#b35a17'],
-  toolbox: ['#d9534f', '#98312e'],
-  clock: ['#26a6a6', '#16706f'],
-  cost: ['#2e9d57', '#1d6b3b'],
-  bell: ['#e8a33c', '#a86d17'],
-  rooms: ['#5b8def', '#3558a8'],
-  beforeafter: ['#ff38d1', '#8a4bff'],
-  chat: ['#9b5cf0', '#6534b0'],
-  homes: ['#b8793d', '#7d4d21'],
-  web: ['#4f6d8f', '#2f4560'],
-  climate: ['#e0b83f', '#a07c1c'],
-  together: ['#ff38d1', '#8a4bff'],
-  voice: ['#8a4bff', '#ff38d1'],
-  quote: ['#d9534f', '#98312e'],
-};
+// One blue for every tool (28 Dec 2026): pink and violet are only for the AI.
+const blue: [string, string] = ['#1f5392', '#0f2f59'];
+const palette: Record<string, [string, string]> = new Proxy({}, { get: () => blue });
 const [c1, c2] = palette[name] ?? ['#73aaff', '#244fa8'];
 const id = `ti-${name}`;
 ---

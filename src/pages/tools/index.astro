@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AppCta from '../../components/AppCta.astro';
+import DiyCheck from '../../components/home/DiyCheck.astro';
 import ToolIcon from '../../components/ToolIcon.astro';
 import { SITE } from '../../config';
 
@@ -107,60 +108,89 @@ const jsonLd = [
 ];
 ---
 
-<Base title="Free DIY tools and calculators for Australian homes" description="12 free DIY calculators and tools: paint, concrete, tiles, plasterboard, decking, fencing, stairs, roof pitch, unit conversion, and a DIY legality checker for your state." jsonLd={jsonLd}>
+<Base title="Free DIY tools and calculators for Australian homes" description="Free DIY calculators and tools: paint, concrete, tiles, plasterboard, decking, fencing, stairs, roof pitch, unit conversion, and a DIY legality checker for your state." jsonLd={jsonLd}>
   <div class="wrap page">
-    <p class="eyebrow">Free tools</p>
-    <h1>Free DIY tools</h1>
-    <p class="lede muted">Quick answers before you start a job. No sign-up, nothing to install.</p>
-    <div class="grid grid-3 list">
+    <h1>Free DIY tools. Measure once.</h1>
+    <p class="lead">Work it out before you drive to the hardware store. No sign-up, nothing to install.</p>
+  </div>
+  <div class="checkband"><DiyCheck heading="First, are you allowed to?" /></div>
+  <div class="wrap">
+    <h2 class="display how-much">Then, how much do you need?</h2>
+    <ul class="list">
       {
-        tools.map((t) => (
-          <a class="card tool" href={t.href}>
-            <span class="tool-top"><ToolIcon name={t.icon} size={56} /><strong>{t.title}</strong></span>
-            <span class="muted">{t.body}</span>
-            <span class="more">Open →</span>
-          </a>
+        tools.filter((t) => t.icon !== 'checker').map((t) => (
+          <li>
+            <a class="tool" href={t.href}>
+              <ToolIcon name={t.icon} size={60} />
+              <span><strong>{t.title}</strong><span class="b">{t.body}</span></span>
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
     <AppCta headline="Every job, planned like this." text="Want all of this for any job? Photograph it in Jib: steps, materials, tools, cost and a DIY-or-tradie verdict in seconds." image="/images/jib/tool-index-inline.jpg" imageAlt="A mum and her teenage son sawing timber at a garage workbench" shot="/images/jib/shots/inventory-end.webp" campaign="tools" />
   </div>
 </Base>
 
 <style>
   .page {
-    padding-top: 40px;
+    padding-top: clamp(44px, 7vw, 104px);
   }
-  .lede {
-    font-size: 1.1rem;
-    max-width: 60ch;
+  h1 {
+    max-width: 9em;
+    margin: 0 0 0.3em;
+    font-size: clamp(3rem, 7.8vw, 7rem);
+    letter-spacing: -0.066em;
+    line-height: 0.9;
+  }
+  .checkband :global(.check) {
+    margin-top: clamp(36px, 5vw, 64px);
+  }
+  .how-much {
+    margin-top: var(--section);
   }
   .list {
-    margin: 28px 0 8px;
+    list-style: none;
+    margin: clamp(28px, 4vw, 52px) 0 var(--section);
+    padding: 0;
+    display: grid;
+    gap: 10px 56px;
+  }
+  .list li {
+    margin: 0;
   }
   .tool {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 18px;
+    align-items: start;
+    padding: 14px 0;
+    color: #b0c1d6;
     text-decoration: none;
-    color: var(--text);
-  }
-  .tool:hover {
-    border-color: var(--accent-2);
-    color: var(--text);
-  }
-  .tool-top {
-    display: flex;
-    align-items: center;
-    gap: 14px;
   }
   .tool strong {
-    font-size: 1.1rem;
-    color: var(--ink);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 1.35rem;
+    font-weight: 560;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color 0.2s ease;
   }
-  .more {
-    margin-top: auto;
-    color: var(--accent-2);
-    font-weight: 700;
+  .tool:hover strong {
+    text-decoration-color: var(--accent);
+  }
+  .b {
+    display: block;
+    line-height: 1.45;
+  }
+  @media (min-width: 800px) {
+    .list {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 </style>

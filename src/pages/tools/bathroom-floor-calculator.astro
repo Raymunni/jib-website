@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AppCta from '../../components/AppCta.astro';
+import '../../styles/calc.css';
 import { SITE } from '../../config';
 
 const faqs = [
@@ -47,15 +48,16 @@ const jsonLd = [
   description="Free calculator for tiling a bathroom floor in Australia: how many tiles, bags of adhesive and grout, litres of waterproofing membrane and primer, in one go."
   jsonLd={jsonLd}
 >
-  <div class="wrap page">
-    <p class="eyebrow">Free tool</p>
+  <div class="wrap calc-page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/tools/">Free tools</a></nav>
     <h1>Bathroom floor calculator</h1>
-    <p class="lede muted">Enter the room and your tile. You’ll get the whole shopping list: tiles, adhesive, grout, waterproofing membrane, primer and silicone, with wastage included.</p>
+    <p class="lead">Enter the room and your tile. You’ll get the whole shopping list: tiles, adhesive, grout, waterproofing membrane, primer and silicone, with wastage included.</p>
 
-    <form class="calc card" id="calc" onsubmit="return false">
+    <div class="calc-grid">
+    <form class="calc" id="calc" onsubmit="return false">
       <fieldset>
         <legend>The floor</legend>
-        <div class="grid2">
+        <div class="g2">
           <label><span>Length (m)</span><input type="number" id="len" value="2.4" min="0.3" max="30" step="0.01" inputmode="decimal" /></label>
           <label><span>Width (m)</span><input type="number" id="wid" value="1.8" min="0.3" max="30" step="0.01" inputmode="decimal" /></label>
         </div>
@@ -63,7 +65,7 @@ const jsonLd = [
 
       <fieldset>
         <legend>The tile</legend>
-        <div class="grid2">
+        <div class="g2">
           <label><span>Tile size</span>
             <select id="size">
               <option value="300x300">300 × 300 mm</option>
@@ -84,11 +86,11 @@ const jsonLd = [
             </select>
           </label>
         </div>
-        <div class="grid2" id="custom" hidden>
+        <div class="g2" id="custom" hidden>
           <label><span>Tile length (mm)</span><input type="number" id="tl" value="300" min="20" max="3000" /></label>
           <label><span>Tile width (mm)</span><input type="number" id="tw" value="300" min="20" max="3000" /></label>
         </div>
-        <div class="grid3">
+        <div class="g3">
           <label><span>Tile thickness (mm)</span><input type="number" id="thick" value="9" min="3" max="30" step="0.5" /></label>
           <label><span>Grout joint (mm)</span><input type="number" id="joint" value="2" min="1" max="15" step="0.5" /></label>
           <label><span>m² per box <small>(optional)</small></span><input type="number" id="box" placeholder="e.g. 1.44" min="0.1" max="10" step="0.01" /></label>
@@ -99,24 +101,24 @@ const jsonLd = [
         <legend>Waterproofing</legend>
         <label class="check"><input type="checkbox" id="wp" checked /> Include waterproofing membrane and primer</label>
         <label class="check"><input type="checkbox" id="shower" checked /> There’s a shower on this floor</label>
-        <div class="grid2" id="showerDims">
+        <div class="g2" id="showerDims">
           <label><span>Shower length (m)</span><input type="number" id="sl" value="0.9" min="0.5" max="5" step="0.05" /></label>
           <label><span>Shower width (m)</span><input type="number" id="sw" value="0.9" min="0.5" max="5" step="0.05" /></label>
         </div>
       </fieldset>
     </form>
 
-    <section class="card results" aria-live="polite">
+    <section class="results" aria-live="polite">
       <h2>Your shopping list</h2>
-      <p class="muted" id="summary"></p>
+      <p id="summary"></p>
       <table>
         <tbody id="out"></tbody>
       </table>
-      <p class="fine muted">Estimates only. Coverage varies by product, trowel and substrate, check each product’s data sheet and buy tiles from one batch.</p>
+      <p class="fine">Estimates only. Coverage varies by product, trowel and substrate, check each product’s data sheet and buy tiles from one batch.</p>
     </section>
+    </div>
 
-    <AppCta headline="The whole bathroom, not just the floor." text="Doing the whole bathroom? Photograph it in Jib: you get this list plus the steps, the cost, and a flag on anything that needs a licensed tradie in your state." image="/images/jib/tool-bathroom-floor-inline.jpg" imageAlt="A woman laying grey floor tiles into combed adhesive in a bathroom being renovated" shot="/images/jib/shots/tile-floor-inline.webp" campaign="tools" />
-
+    <div class="calc-more">
     <article class="prose explain">
       <h2>How the numbers are worked out</h2>
       <h3>Tiles</h3>
@@ -149,6 +151,10 @@ const jsonLd = [
         ))
       }
     </article>
+    <div class="calc-ad">
+    <AppCta headline="The whole bathroom, not just the floor." text="Doing the whole bathroom? Photograph it in Jib: you get this list plus the steps, the cost, and a flag on anything that needs a licensed tradie in your state." image="/images/jib/tool-bathroom-floor-inline.jpg" imageAlt="A woman laying grey floor tiles into combed adhesive in a bathroom being renovated" shot="/images/jib/shots/tile-floor-inline.webp" campaign="tools" />
+    </div>
+    </div>
   </div>
 </Base>
 
@@ -213,127 +219,3 @@ const jsonLd = [
   $('calc').addEventListener('change', calc);
   calc();
 </script>
-
-<style>
-  .page {
-    padding-top: 40px;
-  }
-  .lede {
-    font-size: 1.1rem;
-    max-width: 60ch;
-  }
-  .calc {
-    margin-top: 24px;
-    max-width: 820px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
-  fieldset {
-    border: 0;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-  legend {
-    font-weight: 800;
-    color: var(--ink);
-    margin-bottom: 8px;
-    font-size: 1.05rem;
-  }
-  .grid2,
-  .grid3 {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-  @media (min-width: 560px) {
-    .grid2 {
-      grid-template-columns: 1fr 1fr;
-    }
-    .grid3 {
-      grid-template-columns: 1fr 1fr 1fr;
-    }
-  }
-  [hidden] {
-    display: none !important;
-  }
-  label span {
-    display: block;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 6px;
-    font-size: 0.92rem;
-  }
-  label small {
-    font-weight: 400;
-    color: var(--dim);
-  }
-  input[type='number'],
-  select {
-    width: 100%;
-    min-height: 46px;
-    padding: 0 12px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: var(--bg-2);
-    color: var(--ink);
-    font: inherit;
-  }
-  .check {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    color: var(--text);
-  }
-  .check input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--accent);
-  }
-  .results {
-    margin-top: 18px;
-    max-width: 820px;
-    border-left: 4px solid var(--ok);
-  }
-  .results h2 {
-    margin-top: 0;
-  }
-  .results table {
-    width: 100%;
-    border-collapse: collapse;
-    /* Keep the columns to the card width so long amounts wrap on phones. */
-    table-layout: fixed;
-    overflow-wrap: anywhere;
-  }
-  .results :global(th),
-  .results :global(td) {
-    text-align: left;
-    padding: 10px 0;
-    border-top: 1px solid var(--border);
-    vertical-align: top;
-  }
-  .results :global(th) {
-    color: var(--ink);
-    width: 42%;
-    padding-right: 12px;
-  }
-  .results :global(td strong) {
-    display: block;
-    color: var(--ink);
-    font-size: 1.08rem;
-  }
-  .results :global(td span) {
-    color: var(--dim);
-    font-size: 0.9rem;
-  }
-  .fine {
-    font-size: 0.88rem;
-    margin-bottom: 0;
-  }
-  .explain {
-    margin-top: 48px;
-  }
-</style>

@@ -1,14 +1,83 @@
 ---
-import Page from '../layouts/Page.astro';
+import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
+const mail = (subject: string) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
+const ways = [
+  { h: 'Something’s broken in the app', p: 'Tell us your phone, iPhone or Android, and what happened.', href: mail('Help with Jib'), a: 'Email about the app' },
+  { h: 'A guide is wrong or out of date', p: 'Send the official source if you have it, and we’ll correct it.', href: mail('A guide needs fixing'), a: 'Email about a guide' },
+  { h: 'You want your account or data deleted', p: 'You can do it yourself in the app, under Settings. Or email us from the address on your account.', href: '/delete-account/', a: 'How deleting works' },
+];
 ---
 
-<Page title="Contact Jib" description="Get in touch with Jib, support, corrections to a guide, or feedback on the app.">
-  <h1>Contact</h1>
-  <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, a real person reads every message.</p>
-  <ul>
-    <li><strong>App support:</strong> tell us your phone (iPhone or Android) and what happened.</li>
-    <li><strong>A rule in a guide is wrong or out of date:</strong> include a link to the official source, and we’ll correct it.</li>
-    <li><strong>Deleting your account or data:</strong> you can do this yourself in the app under Settings, or email us from the address on your account.</li>
-  </ul>
-</Page>
+<Base title="Contact Jib" description="Get in touch with Jib, support, corrections to a guide, or feedback on the app.">
+  <div class="wrap contact">
+    <h1>Talk to the person who built it.</h1>
+    <p class="lead">There’s no help desk. Every email goes to the person who makes Jib.</p>
+    <a class="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    <ul>
+      {ways.map((w) => (
+        <li>
+          <h2>{w.h}</h2>
+          <p>{w.p}</p>
+          <a href={w.href}>{w.a}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .contact {
+    padding-top: clamp(44px, 7vw, 104px);
+  }
+  h1 {
+    max-width: 9em;
+    margin: 0 0 0.3em;
+    font-size: clamp(2.9rem, 7.4vw, 6.4rem);
+    letter-spacing: -0.065em;
+    line-height: 0.92;
+  }
+  .mail {
+    display: inline-flex;
+    align-items: center;
+    min-height: 60px;
+    margin-top: 22px;
+    font-size: clamp(1.35rem, 4vw, 3rem);
+    font-weight: 530;
+    letter-spacing: -0.045em;
+    color: var(--note);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+  ul {
+    list-style: none;
+    margin: clamp(56px, 8vw, 110px) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 40px 56px;
+  }
+  li {
+    margin: 0;
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 1.5rem;
+  }
+  li p {
+    margin: 0;
+    color: #b9c9dc;
+  }
+  li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 8px;
+    color: var(--note);
+    text-underline-offset: 5px;
+  }
+  @media (min-width: 800px) {
+    ul {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

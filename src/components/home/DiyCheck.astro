@@ -2,6 +2,8 @@
 // The free legality checker, working right on the home page: pick a state and
 // four everyday jobs answer. Same data as /tools/diy-legality-checker/.
 import data from '../../data/legality.json';
+interface Props { heading?: string }
+const { heading = 'Are you even allowed to?' } = Astro.props;
 type V = { v: 'diy' | 'licensed' | 'depends' };
 const verdicts = data.verdicts as Record<string, Record<string, V>>;
 const states = (data.states as { code: string; name: string }[]).map((s) => s.code);
@@ -21,7 +23,7 @@ const first = 'QLD';
 <section class="wrap check" aria-labelledby="check-title" data-check={JSON.stringify(table)}>
   <div class="note">
     <div class="ask">
-      <h2 class="display" id="check-title">Are you even allowed to?</h2>
+      <h2 class="display" id="check-title">{heading}</h2>
       <p>It changes at the border. Pick your state.</p>
       <div class="states" role="group" aria-label="Your state or territory">
         {order.map((st) => <button type="button" data-st={st} aria-pressed={st === first ? 'true' : 'false'}>{st}</button>)}

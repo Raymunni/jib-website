@@ -1,0 +1,258 @@
+/* The free tools: what you type on the left, the answer beside it on a blue
+   note that stays in view. Shared by CalcShell, the bathroom floor calculator
+   and the legality checker. */
+.calc-page {
+  padding-top: clamp(28px, 4vw, 56px);
+}
+.calc-page .crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--dim);
+  text-decoration: none;
+}
+.calc-page .crumbs a:hover {
+  color: #fff;
+}
+.calc-page h1 {
+  margin-bottom: 0.32em;
+}
+.calc-page .lead {
+  max-width: 54ch;
+}
+.calc-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: clamp(28px, 3.6vw, 52px);
+  align-items: start;
+}
+.calc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  padding: 26px 22px;
+  border-radius: 28px;
+  background: #0a2340;
+}
+.calc fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.calc legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 1.35rem;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.calc .g2,
+.calc .g3,
+.calc .g4 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: end;
+}
+@media (max-width: 559px) {
+  /* Short numbers sit two to a row; a long menu gets the whole row. */
+  .calc .g2:not(:has(select)),
+  .calc .g3,
+  .calc .g4 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 560px) {
+  .calc .g2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .calc .g3 {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .calc .g4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.calc label > span {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 500;
+  color: #cddbeb;
+}
+.calc label small {
+  font-weight: 400;
+  font-size: 0.9em;
+  color: var(--dim);
+}
+.calc input[type='number'],
+.calc input[type='text'],
+.calc input[type='date'],
+.calc select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(169, 208, 255, 0.12);
+  color: #fff;
+  font: 500 1.08rem/1 var(--font);
+  letter-spacing: -0.01em;
+  transition: background-color 0.2s ease;
+}
+.calc input:hover,
+.calc select:hover {
+  background-color: rgba(169, 208, 255, 0.18);
+}
+.calc select {
+  appearance: none;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23a9d0ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  text-overflow: ellipsis;
+}
+.calc select option {
+  background: #0a2340;
+  color: #fff;
+}
+.calc .check {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  color: #cddbeb;
+}
+.calc .check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}
+.calc-page [hidden] {
+  display: none !important;
+}
+
+/* The answer. */
+.calc-page .results {
+  --ink: #0b1b33;
+  --text: #1e3352;
+  --muted: #2c4468;
+  --dim: #35507a;
+  --border: rgba(11, 27, 51, 0.16);
+  --link: #0b1b33;
+  padding: 28px 24px;
+  border-radius: 28px;
+  background: var(--note);
+  color: var(--text);
+}
+.calc-page .results h2 {
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+}
+.calc-page .results p {
+  margin: 0 0 12px;
+}
+.calc-page .results a {
+  color: var(--ink);
+}
+.calc-page .big {
+  margin: 0 0 6px !important;
+  font-size: clamp(2.5rem, 4.6vw, 3.7rem);
+  font-weight: 560;
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+  color: var(--ink);
+}
+.calc-page .results table {
+  width: 100%;
+  margin: 14px 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+.calc-page .results th,
+.calc-page .results td {
+  padding: 13px 0;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--border);
+}
+.calc-page .results tr:first-child > * {
+  border-top: 0;
+}
+.calc-page .results th {
+  width: 44%;
+  padding-right: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.calc-page .results td strong {
+  display: block;
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.calc-page .results td span {
+  font-size: 0.94rem;
+  line-height: 1.4;
+  color: var(--dim);
+}
+.calc-page .fine {
+  font-size: 0.94rem;
+}
+.calc-more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.calc-ad {
+  order: -1;
+}
+.calc-ad .jp {
+  margin: 28px 0 0;
+}
+.calc-page .explain {
+  margin-top: 56px;
+}
+.calc-page .explain > :first-child {
+  margin-top: 0;
+}
+@media (min-width: 900px) {
+  .calc-grid {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 20px;
+  }
+  .calc {
+    padding: 38px 38px 42px;
+  }
+  .calc-page .results {
+    position: sticky;
+    top: 92px;
+    padding: 38px;
+  }
+}
+@media (min-width: 900px) {
+  .calc-more {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 84px;
+  }
+  .calc-page .explain {
+    margin-top: 0;
+    padding-right: 52px;
+  }
+  .calc-ad {
+    order: 0;
+  }
+  .calc-ad .jp {
+    position: sticky;
+    top: 92px;
+    margin: 0;
+  }
+}

@@ -71,12 +71,11 @@ const where = STORES.ios.live && STORES.android.live ? 'iPhone and Android' : ST
         {summer ? (
           <span class="jp-btn-sub">Home Owner free for a month, then A$4.99</span>
         ) : (
-          <span class="jp-btn-sub">{where}<span class="jp-btn-more"> · Plans any job from a photo</span></span>
+          <span class="jp-btn-sub">{where}<span class="jp-btn-more">. Plans any job from a photo</span></span>
         )}
       </span>
       <span class="jp-btn-get">
         {anyStoreLive ? 'Get' : 'Soon'}
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13.2 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 1 1-1.4-1.4l4.3-4.3H4a1 1 0 1 1 0-2h13.5l-4.3-4.3a1 1 0 0 1 0-1.4Z" /></svg>
       </span>
     </a>
   </div>
@@ -86,13 +85,11 @@ const where = STORES.ios.live && STORES.android.live ? 'iPhone and Android' : ST
   .jp {
     position: relative;
     margin: 2.4em 0;
-    border-radius: 20px;
+    border-radius: 26px;
     overflow: hidden;
     /* The app's flat navy section (J.navyShade #0A1628) with a soft top
        light, lifted off the page by shadow, not a border (Nov 2026 look). */
-    background:
-      radial-gradient(120% 60% at 50% 0%, rgba(115, 170, 255, 0.07), rgba(115, 170, 255, 0) 70%),
-      #0a1628;
+    background: #0a2340;
     box-shadow:
       0 22px 48px -20px rgba(0, 0, 0, 0.75),
       inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -122,7 +119,7 @@ const where = STORES.ios.live && STORES.android.live ? 'iPhone and Android' : ST
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(10, 22, 40, 0) 52%, rgba(10, 22, 40, 0.18) 66%, rgba(10, 22, 40, 0.5) 80%, rgba(10, 22, 40, 0.82) 92%, #0a1628 100%);
+    background: linear-gradient(180deg, rgba(10, 35, 64, 0) 52%, rgba(10, 35, 64, 0.18) 66%, rgba(10, 35, 64, 0.5) 80%, rgba(10, 35, 64, 0.82) 92%, #0a2340 100%);
     pointer-events: none;
   }
   .phone {
@@ -182,7 +179,7 @@ const where = STORES.ios.live && STORES.android.live ? 'iPhone and Android' : ST
     flex: none;
     margin-left: auto;
     font-size: 0.7rem;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: 0.04em;
     color: #1a1204;
     background: linear-gradient(120deg, #ffe58a, #ff9f43);
@@ -195,10 +192,8 @@ const where = STORES.ios.live && STORES.android.live ? 'iPhone and Android' : ST
   .jp-label {
     margin-left: auto;
     flex: none;
-    font-size: 0.68rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.78rem;
+    font-weight: 500;
     color: var(--dim);
     background: rgba(255, 255, 255, 0.06);
     border-radius: 6px;
@@ -206,8 +201,9 @@ const where = STORES.ios.live && STORES.android.live ? 'iPhone and Android' : ST
   }
   .jp-headline {
     margin: 0 0 6px;
-    font-size: 1.32rem;
-    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: -0.045em;
+    font-weight: 600;
     line-height: 1.25;
     color: #fff;
     text-wrap: pretty;
@@ -275,14 +271,12 @@ const where = STORES.ios.live && STORES.android.live ? 'iPhone and Android' : ST
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 9px 14px 9px 18px;
+    padding: 10px 20px;
     border-radius: 999px;
     background: #73aaff;
     color: #020d1c;
-    font-weight: 900;
-    font-size: 0.86rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 0.95rem;
     box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.5);
     transition: transform 0.15s ease;
   }
@@ -351,7 +345,7 @@ const where = STORES.ios.live && STORES.android.live ? 'iPhone and Android' : ST
       --r: 18px;
     }
     .jp-headline {
-      font-size: 1.15rem;
+      font-size: 1.35rem;
     }
   }
 </style>
