@@ -21,8 +21,6 @@ const { title, description, ogImage = '/og/default.jpg', ogType = 'website', jso
 
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
 const ogImageUrl = new URL(ogImage, SITE.url).toString();
-// The SUMMER offer strip: every page but the offer page itself, until the code ends.
-const showSummer = !Astro.url.pathname.startsWith('/summer') && Date.now() < Date.parse('2027-03-01T00:00:00+10:00');
 const fullTitle = title.includes('Jib') ? title : `${title} | Jib`;
 
 const siteLd = [
@@ -110,13 +108,6 @@ const qr = await qrSvg(`${SITE.url}/app/`);
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    {showSummer && (
-      <a class="summer-strip" href="/summer/?s=site" data-summer-strip>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#0b1b33" /><g stroke="#0b1b33" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" /></g></svg>
-        <span><span class="long">Summer offer: a free month of Jib with code</span><span class="short">Free month of Jib, code</span> <strong>SUMMER</strong></span>
-        <span class="go">Get it</span>
-      </a>
-    )}
     <header class:list={['site-header', over && 'is-over']}>
       <div class="wrap bar">
         <a class="brand" href="/" aria-label="Jib home">
@@ -245,63 +236,6 @@ const qr = await qrSvg(`${SITE.url}/app/`);
     </script>
 
     <style>
-      .summer-strip {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 4px 10px;
-        min-height: 44px;
-        padding: 8px 16px;
-        background: #ffe58a;
-        color: #0b1b33;
-        font-size: 0.9rem;
-        line-height: 1.35;
-        text-align: center;
-        text-decoration: none;
-      }
-      .summer-strip svg {
-        width: 18px;
-        height: 18px;
-        flex: none;
-      }
-      .summer-strip strong {
-        color: inherit;
-        letter-spacing: 0.03em;
-      }
-      .summer-strip .go {
-        font-weight: 600;
-        color: inherit;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-      .summer-strip .short {
-        display: none;
-      }
-      /* On a phone the offer reads in one line: the sun, a shorter line and Get it. */
-      @media (max-width: 640px) {
-        .summer-strip {
-          flex-wrap: nowrap;
-          gap: 8px;
-          padding: 8px 12px;
-          font-size: 0.86rem;
-          white-space: nowrap;
-        }
-        .summer-strip svg {
-          width: 16px;
-          height: 16px;
-        }
-        .summer-strip .long {
-          display: none;
-        }
-        .summer-strip .short {
-          display: inline;
-        }
-      }
-      .summer-strip:hover {
-        color: #0b1b33;
-        background: #ffedab;
-      }
       .site-header {
         position: sticky;
         top: 0;
