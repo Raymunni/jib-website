@@ -1,11 +1,11 @@
 ---
-// The home page (28 Dec 2026 overhaul). It tells one story: the job you keep
-// walking past, the questions that keep it there, Jib's answers, "sorted".
+// The home page (29 Dec 2026): the street and the brand line, the jobs
+// themselves, the five store screenshots, the rest of Jib, one job sorted.
 // Rules: jib_jobs/docs/brand-philosophy.md and DESIGN.md.
 import Base from '../layouts/Base.astro';
-import PaintHero from '../components/home/PaintHero.astro';
-import Answers from '../components/home/Answers.astro';
-import Ones from '../components/home/Ones.astro';
+import Street from '../components/home/Street.astro';
+import Jobs from '../components/home/Jobs.astro';
+import Five from '../components/home/Five.astro';
 import Rest from '../components/home/Rest.astro';
 import DiyCheck from '../components/home/DiyCheck.astro';
 import GuidesBand from '../components/home/GuidesBand.astro';
@@ -50,13 +50,13 @@ const jsonLd = [
 
 <Base
   title="Jib: DIY & Home Maintenance App for the Jobs You Put Off"
-  description="You know the one. Take a photo and Jib tells you what the job is, whether you can do it yourself, what it will cost and where to start. iPhone and Android."
+  description="For the jobs you’ve been meaning to do. Take a photo and Jib tells you what the job is, whether you can do it yourself, what it will cost and where to start. iPhone and Android."
   jsonLd={jsonLd}
-  over="light"
+  over
 >
-  <PaintHero />
-  <Answers />
-  <Ones />
+  <Street />
+  <Jobs />
+  <Five />
   <Rest />
   <DiyCheck />
   <GuidesBand />

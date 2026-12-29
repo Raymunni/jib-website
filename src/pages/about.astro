@@ -31,6 +31,7 @@ const jsonLd = [
       <p class="lead">I’m Thomas. I live in Queensland, and our new home came with about a million jobs.</p>
       <p>The jobs went into Google Tasks. The shopping was on a different list. The how-to was in a notes app, and behind that were hours and hours of YouTube. When I finished something I took a photo of it, and lost it in my gallery with everything else.</p>
       <p>So I opened Paint and drew what I wanted instead: a photo of our house with the jobs on it, one space at a time. It took months to get from there to the app stores, and I’ve kept working on it ever since.</p>
+      <p>Jib (<span lang="ko">집</span>) means home in Korean.</p>
     </div>
   </div>
 
@@ -39,14 +40,6 @@ const jsonLd = [
     <div>
       <h2 class="display">Five minutes, one lap of the house.</h2>
       <p class="lead">With a one-year-old and a full-time job, that’s about what I had. So I made it work like that. Walk around, take a photo of everything that’s bugging you, and let Jib put each one in the right room with the steps and the cost filled in.</p>
-    </div>
-  </div>
-
-  <div class="wrap name">
-    <p class="ko" lang="ko">집</p>
-    <div>
-      <h2 class="display">It means home.</h2>
-      <p class="lead">Jib is the Korean word for home. My wife is Korean.</p>
     </div>
   </div>
 
@@ -64,8 +57,9 @@ const jsonLd = [
     </dl>
   </div>
 
-  <Close campaign="general" />
   <p class="wrap abn">Jib is built by {SITE.author.name}, an independent developer in Queensland, Australia. ABN {SITE.abn}.</p>
+  <Close campaign="general" />
+
   <MobileCta campaign="general" />
 </Base>
 
@@ -87,7 +81,7 @@ const jsonLd = [
     margin: 0 0 18px;
   }
   .story .lead {
-    color: #fff;
+    color: var(--ink);
   }
   .mid {
     display: grid;
@@ -103,20 +97,6 @@ const jsonLd = [
   }
   .display + .lead {
     margin-top: 20px;
-  }
-  .name {
-    display: grid;
-    gap: 10px 60px;
-    margin-top: var(--section);
-    align-items: center;
-  }
-  .ko {
-    margin: 0;
-    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
-    font-size: clamp(11rem, 30vw, 25rem);
-    font-weight: 700;
-    line-height: 1;
-    color: var(--note);
   }
   .rules {
     display: grid;
@@ -138,7 +118,7 @@ const jsonLd = [
   dd {
     margin: 4px 0 0;
     max-width: 56ch;
-    color: #b9c9dc;
+    color: var(--soft);
   }
   .abn {
     margin-top: 72px;
@@ -154,9 +134,6 @@ const jsonLd = [
     .mid {
       grid-template-columns: 1fr 1.15fr;
       gap: 80px;
-    }
-    .name {
-      grid-template-columns: auto 1fr;
     }
     .rules {
       grid-template-columns: 1fr 1.3fr;

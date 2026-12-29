@@ -1,73 +1,91 @@
 ---
-// The end of the story: the note comes off, the door shuts, and there's one button.
+// The end: that one's done. The word stands for one finished job, never the
+// whole house (docs/brand-philosophy.md), so it names the job it finished.
 import { Image } from 'astro:assets';
 import StoreButtons from '../StoreButtons.astro';
 import GetJib from '../GetJib.astro';
 import Rating from '../Rating.astro';
-import note from '../../assets/home/note.jpg';
 import fixed from '../../assets/home/fixed.jpg';
 import type { Campaign } from '../../config';
 interface Props { campaign?: Campaign }
 const { campaign = 'home' } = Astro.props;
 ---
 
-<section class="wrap final" aria-labelledby="final-title">
-  <div class="pair">
-    <figure><Image src={note} alt="A crooked cupboard door held shut with a hair tie. A blue note on it reads: You know the one." widths={[360, 640, 960]} sizes="(max-width: 899px) 46vw, 340px" format="webp" quality={78} loading="lazy" /></figure>
-    <figure><Image src={fixed} alt="The same cupboard door, straight and shut, with the note gone" widths={[360, 640, 960]} sizes="(max-width: 899px) 46vw, 340px" format="webp" quality={78} loading="lazy" /></figure>
-  </div>
-  <div class="end">
-    <h2 class="display" id="final-title">So, which one is it?</h2>
-    <p class="lead">Take a photo of it tonight. Jib will have the plan before you’ve talked yourself out of it.</p>
-    <GetJib campaign={campaign} placement="end" class="only-phone" />
-    <div class="only-wide"><StoreButtons campaign={campaign} size="lg" /></div>
-    <p class="proof"><Rating /><span>Free to download</span></p>
+<section class="final" aria-labelledby="final-title">
+  <div class="wrap">
+    <figure><Image src={fixed} alt="The cupboard door, straight and shut, with the note gone" widths={[480, 900]} sizes="(max-width: 899px) 92vw, 460px" format="webp" quality={78} loading="lazy" /></figure>
+    <div class="end">
+      <p class="was"><s>The cupboard door</s></p>
+      <h2 class="display" id="final-title">Sorted.</h2>
+      <p class="lead">What’s next on the list?</p>
+      <GetJib campaign={campaign} placement="end" class="only-phone" />
+      <div class="only-wide"><StoreButtons campaign={campaign} size="lg" /></div>
+      <p class="proof"><Rating /><span>Free to download</span></p>
+    </div>
   </div>
 </section>
 
 <style>
   .final {
-    margin-top: var(--section);
-    display: grid;
-    gap: 40px;
+    margin: var(--section) 0 calc(var(--section) * -1);
+    padding: clamp(56px, 7vw, 104px) 0;
+    background: linear-gradient(180deg, #c8e1ff, var(--sky));
   }
-  .pair {
+  .wrap {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    gap: 34px;
+    align-items: center;
   }
   figure {
     margin: 0;
-    overflow: hidden;
-    border-radius: 20px;
   }
   figure :global(img) {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1;
     object-fit: cover;
+    object-position: 50% 55%;
+    border-radius: 28px;
+  }
+  .was {
+    margin: 0 0 10px;
+    font-size: clamp(1.5rem, 3.2vw, 2.7rem);
+    font-weight: 530;
+    letter-spacing: -0.05em;
+    word-spacing: 0.06em;
+    line-height: 1.1;
+    color: #2b456b;
+  }
+  s {
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 0.08em;
+  }
+  .end .display {
+    font-size: clamp(4.6rem, 12vw, 10.5rem);
+    letter-spacing: -0.065em;
+    line-height: 0.86;
   }
   .end .lead {
-    margin: 20px 0 28px;
-    max-width: 34ch;
+    margin: 22px 0 26px;
+    font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+    color: var(--ink);
   }
   .proof {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 18px;
     margin: 20px 0 0;
-    color: #b9c9dc;
+    color: var(--ink);
   }
   @media (min-width: 900px) {
-    .final {
-      grid-template-columns: 1.25fr 1fr;
-      align-items: center;
-      gap: 72px;
-    }
-    .pair {
-      gap: 16px;
+    .wrap {
+      grid-template-columns: 460px 1fr;
+      gap: 84px;
     }
     figure {
-      border-radius: 28px;
+      margin: 0;
+    }
+    figure :global(img) {
+      aspect-ratio: 5 / 6;
     }
   }
 </style>

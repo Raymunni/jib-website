@@ -19,10 +19,11 @@ const more = [
 ---
 
 <section class="wrap rest" aria-labelledby="rest-title">
-  <h2 class="display" id="rest-title">Then it looks after the rest of the list.</h2>
+  <h2 class="display" id="rest-title">Get the list off the fridge.</h2>
+  <p class="lead">Every job in the house on both your phones, with the shopping, the reminders and the photos kept beside it.</p>
 
   <div class="big">
-    <a class="feat tools" href="/guides/features/garage-tool-inventory/">
+    <a class="feat tools on-navy" href="/guides/features/garage-tool-inventory/">
       <Image src={garage} alt="A garage workbench with tools on a pegboard" widths={[480, 768]} sizes="(max-width: 899px) 100vw, 620px" format="webp" quality={76} loading="lazy" class="bg" />
       <div class="t">
         <h3>It knows what’s in the shed.</h3>
@@ -30,14 +31,14 @@ const more = [
       </div>
       <div class="ph"><Phone src={appInventory} alt="Jib’s inventory, listing a drill, a hammer, a sander and other tools" /></div>
     </a>
-    <a class="feat" href="/guides/features/tradie-quote-brief/">
+    <a class="feat on-navy" href="/guides/features/tradie-quote-brief/">
       <div class="t">
         <h3>It writes to the tradie.</h3>
         <p>A clear quote request with your photos attached, ready to send.</p>
       </div>
       <div class="ph"><Phone src={appQuote} alt="A quote request written by Jib for a scorched power point" /></div>
     </a>
-    <a class="feat" href="/guides/features/ai-step-by-step-directions/">
+    <a class="feat on-navy" href="/guides/features/ai-step-by-step-directions/">
       <div class="t">
         <h3>Ask it anything.</h3>
         <p>It has seen the photo and read the plan, so you don’t explain it twice.</p>
@@ -65,8 +66,8 @@ const more = [
   .rest {
     margin-top: var(--section);
   }
-  .rest .display {
-    max-width: 11.5em;
+  .rest > .lead {
+    margin-top: 20px;
   }
   .big {
     display: grid;
@@ -79,9 +80,9 @@ const more = [
     overflow: hidden;
     height: 470px;
     border-radius: 28px;
-    color: #cddbeb;
+    color: var(--soft);
     text-decoration: none;
-    background: #0a2340;
+    background: var(--panel);
   }
   .t {
     position: relative;
@@ -144,10 +145,11 @@ const more = [
     gap: 2px;
     min-height: 44px;
     padding: 12px 0;
-    color: #a9bbd0;
+    color: var(--soft);
     text-decoration: none;
   }
   .feat-line strong {
+    color: var(--ink);
     font-size: 1.2rem;
     font-weight: 560;
     letter-spacing: -0.03em;

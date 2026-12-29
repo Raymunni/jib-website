@@ -252,8 +252,8 @@ const whoLabel = { diy: 'DIY', pro: 'Book a pro', check: 'DIY check' } as const;
     display: flex;
     gap: 12px;
     align-items: flex-start;
-    background: var(--bg-2);
-    border: 1px solid var(--border);
+    background: var(--field);
+    border: 1px solid transparent;
     border-radius: 12px;
     padding: 10px 12px;
     cursor: pointer;
@@ -291,15 +291,15 @@ const whoLabel = { diy: 'DIY', pro: 'Book a pro', check: 'DIY check' } as const;
     white-space: nowrap;
   }
   .who.diy {
-    color: #7ee2a2;
+    color: var(--ok-text);
     border-color: rgba(63, 185, 107, 0.5);
   }
   .who.pro {
-    color: #ffb4ae;
+    color: var(--no-text);
     border-color: rgba(255, 90, 82, 0.5);
   }
   .who.check {
-    color: #ffd27a;
+    color: var(--maybe-text);
     border-color: rgba(242, 179, 61, 0.5);
   }
   @media print {

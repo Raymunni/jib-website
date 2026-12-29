@@ -3,21 +3,42 @@
 @font-face { font-family: 'Caveat'; src: url('/fonts/caveat-latin-wght-normal.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
 
 :root {
-  /* The app's look (Nov 2026): Egyptian navy, clean black tiles, the button
-     blue, and pink into violet for anything Jib AI does. */
-  --bg: #020d1c;
-  --bg-2: #041427;
-  --surface: #080b11;
-  --surface-2: #0e1622;
-  --border: rgba(255, 255, 255, 0.1);
-  --ink: #f3f6fa;
-  --text: #d6dee8;
-  --dim: #9fb0c3;
-  --accent: #73aaff;
-  --accent-2: #73aaff;
+  /* Light blue and navy (user, 29 Dec 2026). The page is the sky, the words are
+     navy, and anything that needs weight sits on a navy panel (.on-navy). */
+  --navy: #0b1b33;
+  --sky: #a9d0ff;
+  --note: #a9d0ff;
+  --bg: #eaf3ff;
+  --bg-2: #dbeaff;
+  --surface: #dbeaff;
+  --surface-2: #cfe3ff;
+  --lift: #d9e9ff;
+  --border: rgba(11, 27, 51, 0.16);
+  --hair: rgba(11, 27, 51, 0.16);
+  --ink: #0b1b33;
+  --text: #2a3b55;
+  --soft: #3a4c67;
+  --dim: #3d4f6b;
+  /* What you press: the strongest contrast on the page. */
+  --press: #0b1b33;
+  --on-press: #ffffff;
+  --press-over: #1a3557;
+  /* Links, focus rings and small marks. */
+  --accent: #1448a8;
+  --accent-2: #1448a8;
+  --accent-over: #0b3a94;
   --accent-deep: #244fa8;
-  /* Text that sits on a solid --accent fill. */
-  --on-accent: #020d1c;
+  --on-accent: #ffffff;
+  /* A word that should stand out from the ones round it. */
+  --pop: #1448a8;
+  --field: #ffffff;
+  --field-over: #f6faff;
+  --quiet: rgba(11, 27, 51, 0.08);
+  --quiet-over: rgba(11, 27, 51, 0.14);
+  --ok-text: #0b5a2e;
+  --no-text: #8f0f0f;
+  --maybe-text: #6b4200;
+  --panel: #0a2340;
   --ai-pink: #ff38d1;
   --ai-violet: #8a4bff;
   --ai: linear-gradient(90deg, #ff38d1, #e42ee6 38%, #8a4bff 78%, #4f8bff);
@@ -27,18 +48,45 @@
   --danger: #ff5a52;
   --radius: 16px;
   --radius-sm: 10px;
-  --max: 1200px;
+  --max: 1280px;
   --prose: 70ch;
   /* One typeface: Outfit, tight for headings and easy for reading. Caveat is only ever the pen. */
   --font: 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  /* The colours the wall is painted on the home page. */
-  --wall: #22324a;
-  --navy: #0b1b33;
-  --note: #a9d0ff;
-  --lift: #071a30;
-  --hair: rgba(169, 208, 255, 0.14);
   --gutter: 20px;
   --section: clamp(84px, 11vw, 160px);
+  color-scheme: light;
+}
+
+/* The same words on a navy panel: the colours turn over, nothing else changes. */
+.on-navy {
+  --bg: #020d1c;
+  --bg-2: #041427;
+  --surface: #0e1f36;
+  --surface-2: #12294a;
+  --lift: #102c4e;
+  --border: rgba(169, 208, 255, 0.16);
+  --hair: rgba(169, 208, 255, 0.16);
+  --ink: #f3f6fa;
+  --text: #d6dee8;
+  --soft: #cddbeb;
+  --dim: #a9bbd0;
+  --press: #73aaff;
+  --on-press: #020d1c;
+  --press-over: #97c1ff;
+  --accent: #73aaff;
+  --accent-2: #73aaff;
+  --accent-over: #a4c8ff;
+  --on-accent: #020d1c;
+  --pop: #a9d0ff;
+  --field: rgba(169, 208, 255, 0.12);
+  --field-over: rgba(169, 208, 255, 0.18);
+  --quiet: rgba(169, 208, 255, 0.1);
+  --quiet-over: rgba(169, 208, 255, 0.18);
+  --ok-text: #7fe0a4;
+  --no-text: #ffb0a8;
+  --maybe-text: #ffd27a;
+  --stars: #fbe07e;
+  color: var(--text);
   color-scheme: dark;
 }
 
@@ -55,7 +103,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  /* Every page opens on the sky. */
+  background: linear-gradient(180deg, var(--sky), #c8e1ff 340px, var(--bg) 860px) no-repeat var(--bg);
   color: var(--text);
   font-family: var(--font);
   font-size: 1.0625rem;
@@ -80,7 +129,7 @@ a {
 }
 
 a:hover {
-  color: #a4c8ff;
+  color: var(--accent-over);
 }
 
 h1,
@@ -163,7 +212,7 @@ p {
   font-size: clamp(1.12rem, 1.6vw, 1.35rem);
   line-height: 1.45;
   letter-spacing: -0.012em;
-  color: #c3d2e4;
+  color: var(--soft);
   max-width: 46ch;
 }
 
@@ -204,24 +253,24 @@ p {
   transform: scale(0.98);
 }
 
-/* Jib blue is what you press (DESIGN.md, Colour): one solid button per view. */
+/* One solid button per view: navy on the light blue, Jib blue on navy. */
 .btn-primary {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--press);
+  color: var(--on-press);
 }
 
 .btn-primary:hover {
-  background: #97c1ff;
-  color: var(--on-accent);
+  background: var(--press-over);
+  color: var(--on-press);
 }
 
 .btn-ghost {
-  background: rgba(169, 208, 255, 0.1);
+  background: var(--quiet);
   color: var(--ink);
 }
 
 .btn-ghost:hover {
-  background: rgba(169, 208, 255, 0.18);
+  background: var(--quiet-over);
   color: var(--ink);
 }
 
@@ -328,17 +377,17 @@ p {
 
 .v.ok {
   background: rgba(63, 185, 107, 0.16);
-  color: #6fdc95;
+  color: var(--ok-text);
 }
 
 .v.no {
   background: rgba(255, 90, 82, 0.16);
-  color: #ff8a84;
+  color: var(--no-text);
 }
 
 .v.maybe {
   background: rgba(242, 179, 61, 0.16);
-  color: #f5c76a;
+  color: var(--maybe-text);
 }
 
 :focus-visible {
@@ -393,3 +442,26 @@ p {
     display: block;
   }
 }
+
+/* "Jib knows how." in Jib's own hand, the house mark in front. Always one line,
+   always beside "For the jobs you've been meaning to do." (docs/brand-philosophy.md) */
+.knows {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.13em;
+  margin: 0;
+  font: 550 1em/1 'Caveat', cursive;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.knows::before {
+  content: '';
+  flex: none;
+  width: 0.684em;
+  height: 0.64em;
+  background: currentColor;
+  -webkit-mask: url(/images/jib-mark.png) center / contain no-repeat;
+  mask: url(/images/jib-mark.png) center / contain no-repeat;
+}
+

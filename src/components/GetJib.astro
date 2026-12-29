@@ -2,7 +2,7 @@
 // The one main action on a phone: "Get Jib free". It goes through /app/,
 // which sends each phone to its own store with the campaign kept, so an
 // iPhone never sees a Google Play badge. On a computer data-get-app opens
-// the QR code instead. Solid Jib blue: the colour you press.
+// the QR code instead. Navy on the light blue, Jib blue on navy.
 import { STORES, type Campaign } from '../config';
 
 interface Props {
@@ -30,15 +30,15 @@ const where = STORES.ios.live && STORES.android.live ? 'iPhone and Android' : ST
     padding: 0 28px;
     border-radius: 999px;
     text-decoration: none;
-    color: #020d1c;
-    background: #73aaff;
+    color: var(--on-press);
+    background: var(--press);
     transition:
       transform 0.15s ease,
       background-color 0.15s ease;
   }
   .getjib:hover {
-    color: #020d1c;
-    background: #97c1ff;
+    color: var(--on-press);
+    background: var(--press-over);
   }
   .getjib:active {
     transform: scale(0.98);
@@ -51,6 +51,6 @@ const where = STORES.ios.live && STORES.android.live ? 'iPhone and Android' : ST
   .getjib-sub {
     font-weight: 500;
     font-size: 0.86rem;
-    color: rgba(2, 13, 28, 0.76);
+    opacity: 0.8;
   }
 </style>

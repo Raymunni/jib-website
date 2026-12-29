@@ -185,7 +185,7 @@ const ld = [
         <circle cx="60" cy="60" r="22" fill="var(--sun)" />
         <g stroke="var(--zinc-orange)" stroke-width="8" stroke-linecap="round"><path d="M60 22 V8" /><path d="M60 98 V112" /><path d="M22 60 H8" /><path d="M98 60 H112" /><path d="M33 33 L23 23" /><path d="M87 87 L97 97" /><path d="M87 33 L97 23" /><path d="M33 87 L23 97" /></g>
       </svg>
-      <p class="end-h">You know the one. Do it this summer.</p>
+      <p class="end-h">For the jobs you’ve been meaning to do this summer.</p>
       <div class="cta" data-for="ios" hidden><a class="btn btn-sun" href={redeem} data-act="ios_redeem">Redeem SUMMER</a></div>
       <div class="cta" data-for="android" hidden><a class="btn btn-sun" href={play} data-act="play" data-copy>Copy SUMMER and get Jib</a></div>
       <div class="cta" data-for="desktop"><a class="btn btn-sun" href="#how">How to get it</a></div>
@@ -241,9 +241,7 @@ const ld = [
     position: relative;
     overflow: hidden;
     padding: 48px 0 24px;
-    background:
-      radial-gradient(60% 70% at 85% 30%, rgba(255, 159, 67, 0.16), transparent 70%),
-      radial-gradient(50% 60% at 10% 0%, rgba(255, 229, 138, 0.09), transparent 70%);
+    background: radial-gradient(46% 62% at 78% 42%, rgba(255, 240, 190, 0.75), transparent 72%);
   }
   .hero-grid {
     display: grid;
@@ -267,9 +265,8 @@ const ld = [
     margin: 0 0 18px;
     padding: 6px 14px;
     border-radius: 999px;
-    background: rgba(255, 229, 138, 0.12);
-    border: 1px solid rgba(255, 229, 138, 0.35);
-    color: var(--sun);
+    background: var(--sun);
+    color: var(--navy);
     font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -279,7 +276,6 @@ const ld = [
     height: 8px;
     border-radius: 50%;
     background: var(--zinc-orange);
-    box-shadow: 0 0 10px var(--zinc-orange);
   }
   h1 {
     font-size: clamp(3rem, 7.6vw, 6.4rem);
@@ -293,7 +289,7 @@ const ld = [
     font-family: 'Caveat', cursive;
     font-size: clamp(2rem, 5.5vw, 3rem);
     font-weight: 500;
-    color: var(--sun);
+    color: var(--ink);
     line-height: 1.1;
     margin: 6px 0 18px;
   }
@@ -302,24 +298,22 @@ const ld = [
     max-width: 34rem;
   }
   .code-inline {
-    color: var(--sun);
+    color: var(--ink);
     letter-spacing: 0.06em;
   }
   .cta {
     margin: 26px 0 10px;
   }
   .btn-sun {
-    background: linear-gradient(180deg, #ffe9a0, #ffc95c);
-    color: #2a1600;
-    border-color: rgba(255, 255, 255, 0.5);
-    box-shadow: 0 6px 26px rgba(255, 170, 60, 0.35);
+    background: var(--navy);
+    color: #fff;
     font-size: 1.05rem;
     padding: 0 26px;
     min-height: 54px;
   }
   .btn-sun:hover {
-    color: #2a1600;
-    filter: brightness(1.05);
+    color: #fff;
+    background: #1a3557;
   }
   .small {
     font-size: 0.92rem;
@@ -358,8 +352,8 @@ const ld = [
     gap: 18px 24px;
     padding: 20px 24px;
     border-radius: var(--radius);
-    border: 2px dashed rgba(255, 229, 138, 0.55);
-    background: linear-gradient(120deg, rgba(255, 229, 138, 0.1), rgba(255, 159, 67, 0.08));
+    border: 2px dashed rgba(11, 27, 51, 0.4);
+    background: var(--sun);
   }
   .ticket > div {
     flex: 1 1 160px;
@@ -381,7 +375,7 @@ const ld = [
     font-weight: 700;
     font-size: clamp(2.2rem, 7vw, 3rem);
     letter-spacing: 0.08em;
-    color: var(--sun);
+    color: var(--navy);
     line-height: 1.1;
   }
   .how {
@@ -402,7 +396,6 @@ const ld = [
   }
   :global([data-device='ios']) .step-card[data-os='ios'],
   :global([data-device='android']) .step-card[data-os='android'] {
-    border-color: rgba(255, 229, 138, 0.55);
     order: -1;
   }
   .qr-card {
@@ -457,14 +450,14 @@ const ld = [
     font-size: 2.2rem;
     letter-spacing: -0.04em;
     word-spacing: 0.04em;
-    color: var(--sun);
+    color: var(--ink);
   }
   .num.sm {
     font-family: 'Caveat', cursive;
     font-weight: 600;
     font-size: 1.9rem;
     letter-spacing: 0;
-    color: var(--zinc-orange);
+    color: var(--ink);
   }
   .guides {
     display: grid;
@@ -509,7 +502,7 @@ const ld = [
     color: var(--dim);
   }
   .guide:hover .g-title {
-    color: var(--sun);
+    color: var(--accent);
   }
   .faq details {
     border-bottom: 1px solid var(--border);
@@ -534,7 +527,7 @@ const ld = [
     text-align: center;
     padding: 40px 22px;
     border-radius: 28px;
-    background: radial-gradient(70% 90% at 50% 0%, rgba(255, 159, 67, 0.18), transparent 70%), #0a2340;
+    background: var(--sun);
   }
   .sun-end {
     width: 72px;

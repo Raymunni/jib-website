@@ -21,7 +21,7 @@ const first = 'QLD';
 ---
 
 <section class="wrap check" aria-labelledby="check-title" data-check={JSON.stringify(table)}>
-  <div class="note">
+  <div class="note on-navy">
     <div class="ask">
       <h2 class="display" id="check-title">{heading}</h2>
       <p>It changes at the border. Pick your state.</p>
@@ -62,14 +62,14 @@ const first = 'QLD';
   .check {
     margin-top: var(--section);
   }
-  /* The blue note, once, at the size of a wall. */
+  /* A navy panel; the state you pick lights up in the sky blue. */
   .note {
     display: grid;
     gap: 34px;
     padding: 34px 24px 28px;
     border-radius: 28px;
-    background: var(--note);
-    color: var(--navy);
+    background: var(--navy);
+    color: var(--ink);
   }
   .note .display {
     color: inherit;
@@ -93,21 +93,17 @@ const first = 'QLD';
     border-radius: 14px;
     font: 600 1rem/1 var(--font);
     letter-spacing: -0.01em;
-    color: var(--navy);
-    background: rgba(255, 255, 255, 0.42);
+    color: var(--ink);
+    background: var(--field);
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
   .states button:hover {
-    background: rgba(255, 255, 255, 0.7);
+    background: var(--field-over);
   }
   .states button[aria-pressed='true'] {
-    color: #fff;
-    background: var(--navy);
-  }
-  .states button:focus-visible,
-  .note .go:focus-visible {
-    outline-color: var(--navy);
+    color: var(--navy);
+    background: var(--sky);
   }
   .out ul {
     list-style: none;
@@ -125,7 +121,7 @@ const first = 'QLD';
     font-weight: 500;
     letter-spacing: -0.03em;
     word-spacing: 0.04em;
-    border-top: 1px solid rgba(11, 27, 51, 0.16);
+    border-top: 1px solid var(--hair);
   }
   .out li:first-child {
     border-top: 0;
@@ -133,20 +129,21 @@ const first = 'QLD';
   .out b {
     flex: none;
     font-weight: 600;
-    color: #0b5a2e;
+    color: var(--ok-text);
   }
   .out b[data-v='licensed'] {
-    color: #a01313;
+    color: var(--no-text);
   }
   .out b[data-v='depends'] {
-    color: #6b4200;
+    color: var(--maybe-text);
   }
   .note .go {
-    background: var(--navy);
-    color: #fff;
+    background: var(--press);
+    color: var(--on-press);
   }
   .note .go:hover {
-    background: #17304f;
+    background: var(--press-over);
+    color: var(--on-press);
   }
   @media (min-width: 900px) {
     .note {

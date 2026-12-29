@@ -1,0 +1,176 @@
+---
+// The top of the home page: the brand line in the sky, and the street under it
+// going from let go, to half done, to finished. On a computer all three houses
+// show at once. On a phone there's room for one, so scrolling walks you along.
+import { getImage } from 'astro:assets';
+import { SITE } from '../../config';
+import StoreButtons from '../StoreButtons.astro';
+import GetJib from '../GetJib.astro';
+import Rating from '../Rating.astro';
+import street from '../../assets/home/street.jpg';
+
+const set = async (widths: number[], q: number) =>
+  (await Promise.all(widths.map(async (w) => `${(await getImage({ src: street, format: 'avif', width: w, quality: q })).src} ${w}w`))).join(', ');
+const wide = await set([1280, 1800, 2336], 58);
+const phone = await set([1130, 1700, 2336], 50);
+const fallback = (await getImage({ src: street, format: 'webp', width: 1800, quality: 76 })).src;
+---
+
+<section class="hero" data-street>
+  <div class="pin">
+    <picture>
+      <source media="(max-width: 899px)" srcset={phone} sizes="290vw" type="image/avif" />
+      <source srcset={wide} sizes="100vw" type="image/avif" />
+      <img class="street" src={fallback} alt="Three weatherboard cottages in a row: the first let go, the second half painted, the third finished in light blue" width="2336" height="1752" fetchpriority="high" />
+    </picture>
+    <div class="wrap copy">
+      <h1><span class="line">{SITE.tagline}</span> <span class="knows">{SITE.answer}</span></h1>
+      <div class="act">
+        <GetJib campaign="home" placement="hero" class="only-phone" />
+        <div class="only-wide"><StoreButtons campaign="home" size="lg" /></div>
+        <Rating />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Phones only: how far along the street you are, 0 to 1.
+  const hero = document.querySelector<HTMLElement>('[data-street]')!;
+  const small = matchMedia('(max-width: 899px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let queued = false;
+  const walk = () => {
+    queued = false;
+    if (!small.matches || still.matches) return hero.style.removeProperty('--walk');
+    const box = hero.getBoundingClientRect();
+    const run = box.height - hero.firstElementChild!.clientHeight;
+    const p = run > 0 ? Math.min(1, Math.max(0, -box.top / run)) : 0;
+    hero.style.setProperty('--walk', p.toFixed(4));
+  };
+  const ask = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(walk);
+    }
+  };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  walk();
+</script>
+
+<style>
+  /* Heights come from the photo, so the roofs always sit just under the words:
+     the ridge is 52% down the picture and the kerb 95.5% down it. */
+  .pin {
+    position: relative;
+    height: calc(32.6vw + 420px);
+    overflow: hidden;
+    background: #699cd4;
+  }
+  .street {
+    position: absolute;
+    left: 0;
+    bottom: calc(100vw * 0.75 * -0.045);
+    width: 100%;
+    height: auto;
+    max-width: none;
+  }
+  .copy {
+    position: relative;
+    padding-top: 122px;
+  }
+  h1 {
+    display: grid;
+    width: max-content;
+    max-width: 100%;
+    margin: 0;
+    font-size: min(5.4vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.042em;
+    word-spacing: 0.09em;
+    line-height: 1;
+  }
+  .line {
+    white-space: nowrap;
+  }
+  .hero .knows {
+    justify-self: end;
+    margin-top: 0.17em;
+    font-size: 1.62em;
+    /* The pen writes it once, as the page opens. */
+    clip-path: inset(-20% 100% -30% -5%);
+    animation: write 1s cubic-bezier(0.5, 0.1, 0.3, 1) 0.35s forwards;
+  }
+  @keyframes write {
+    to {
+      clip-path: inset(-20% -5% -30% -5%);
+    }
+  }
+  .act {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+  }
+  @media (min-width: 900px) {
+    /* The buttons share the second line with the handwriting. */
+    .act {
+      position: absolute;
+      left: var(--gutter);
+      bottom: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      transform: translateY(18%);
+    }
+  }
+  @media (max-width: 899px) {
+    .hero {
+      height: calc(96vw + 408px + 62svh);
+    }
+    .pin {
+      position: sticky;
+      top: 0;
+      height: calc(96vw + 408px);
+    }
+    .street {
+      width: 290vw;
+      bottom: calc(290vw * 0.75 * -0.045);
+      transform: translateX(calc((-13.8 - var(--walk, 0.5) * 165.2) * 1vw));
+      will-change: transform;
+    }
+    .copy {
+      padding-top: 92px;
+    }
+    h1 {
+      font-size: min(12.9vw, 5.4rem);
+      line-height: 0.98;
+    }
+    .line {
+      white-space: normal;
+      text-wrap: balance;
+    }
+    .hero .knows {
+      justify-self: start;
+      margin-top: 0.14em;
+      font-size: 1.17em;
+    }
+    .act {
+      margin-top: 16px;
+      gap: 12px 18px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero {
+      height: auto;
+    }
+    .pin {
+      position: relative;
+    }
+    .hero .knows {
+      clip-path: none;
+      animation: none;
+    }
+  }
+</style>

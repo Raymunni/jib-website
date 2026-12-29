@@ -1,5 +1,5 @@
-/* The free tools: what you type on the left, the answer beside it on a blue
-   note that stays in view. Shared by CalcShell, the bathroom floor calculator
+/* The free tools: what you type on the left, the answer beside it on a navy
+   panel that stays in view. Shared by CalcShell, the bathroom floor calculator
    and the legality checker. */
 .calc-page {
   padding-top: clamp(28px, 4vw, 56px);
@@ -12,7 +12,7 @@
   text-decoration: none;
 }
 .calc-page .crumbs a:hover {
-  color: #fff;
+  color: var(--ink);
 }
 .calc-page h1 {
   margin-bottom: 0.32em;
@@ -32,7 +32,7 @@
   gap: 30px;
   padding: 26px 22px;
   border-radius: 28px;
-  background: #0a2340;
+  background: #cbe2ff;
 }
 .calc fieldset {
   border: 0;
@@ -83,7 +83,7 @@
   display: block;
   margin-bottom: 7px;
   font-weight: 500;
-  color: #cddbeb;
+  color: var(--ink);
 }
 .calc label small {
   font-weight: 400;
@@ -99,34 +99,34 @@
   padding: 0 16px;
   border: 0;
   border-radius: 14px;
-  background: rgba(169, 208, 255, 0.12);
-  color: #fff;
+  background: var(--field);
+  color: var(--ink);
   font: 500 1.08rem/1 var(--font);
   letter-spacing: -0.01em;
   transition: background-color 0.2s ease;
 }
 .calc input:hover,
 .calc select:hover {
-  background-color: rgba(169, 208, 255, 0.18);
+  background-color: var(--field-over);
 }
 .calc select {
   appearance: none;
   padding-right: 42px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23a9d0ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230b1b33' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 16px center;
   text-overflow: ellipsis;
 }
 .calc select option {
-  background: #0a2340;
-  color: #fff;
+  background: #fff;
+  color: #0b1b33;
 }
 .calc .check {
   display: flex;
   gap: 12px;
   align-items: center;
   min-height: 44px;
-  color: #cddbeb;
+  color: var(--ink);
 }
 .calc .check input {
   flex: none;
@@ -140,15 +140,9 @@
 
 /* The answer. */
 .calc-page .results {
-  --ink: #0b1b33;
-  --text: #1e3352;
-  --muted: #2c4468;
-  --dim: #35507a;
-  --border: rgba(11, 27, 51, 0.16);
-  --link: #0b1b33;
   padding: 28px 24px;
   border-radius: 28px;
-  background: var(--note);
+  background: var(--navy);
   color: var(--text);
 }
 .calc-page .results h2 {
@@ -157,12 +151,13 @@
   font-weight: 560;
   letter-spacing: -0.035em;
   word-spacing: 0.04em;
+  color: var(--pop);
 }
 .calc-page .results p {
   margin: 0 0 12px;
 }
 .calc-page .results a {
-  color: var(--ink);
+  color: var(--pop);
 }
 .calc-page .big {
   margin: 0 0 6px !important;

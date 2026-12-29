@@ -1,0 +1,193 @@
+---
+// The jobs themselves, as big as they feel. Tap one and it opens on a navy
+// panel: the photo, the straight answer, and the Jib screen that gave it.
+import { Image } from 'astro:assets';
+import Phone from '../Phone.astro';
+import cupboard from '../../assets/home/cupboard.jpg';
+import gutter from '../../assets/home/gutter.jpg';
+import power from '../../assets/home/power.jpg';
+import wall from '../../assets/home/wall.jpg';
+import print from '../../assets/home/print.jpg';
+import tap from '../../assets/home/tap.jpg';
+import appHome from '../../assets/home/app-home.png';
+import appTradie from '../../assets/home/app-tradie.png';
+import appNeed from '../../assets/home/app-need.png';
+import appSteps from '../../assets/home/app-steps.png';
+
+const jobs = [
+  { name: 'The cupboard door', time: '30 minutes', photo: cupboard, pos: '40% 45%', alt: 'A crooked cupboard door held shut with a hair tie, with a blue note on it that says Saturday', say: 'The bottom hinge has pulled out. Six steps and about $12, starting at the top hinge.', screen: appSteps, screenAlt: 'Jib: Directions, 30 minutes, starting with: Take the door off the top hinge' },
+  { name: 'The gutter', time: '2 to 3 hours', photo: gutter, pos: '50% 72%', alt: 'A small tree growing out of a blocked gutter on a tiled roof', say: 'There’s a tree in it. Scoop it, flush it, check the downpipe. About $12.', screen: appHome, screenAlt: 'Jib: Clear the gutter, 2 to 3 hours, about $12, DIY', href: '/guides/home-maintenance/how-to-clean-gutters/', link: 'How to clean the gutters' },
+  { name: 'The power point', time: 'Leave it to a sparky', photo: power, pos: '40% 45%', alt: 'A scorched power point next to a kettle', say: 'Licensed work in every state. Jib tells you first, then writes the message to the electrician.', screen: appTradie, screenAlt: 'Jib: Needs a tradie. Power points are licensed electrical work where you live', low: true },
+  { name: 'The living room wall', time: 'One weekend', photo: wall, pos: '88% 40%', alt: 'Four paint samples on a living room wall above a grey sofa', say: 'About $134. The roller, the brush and the drop sheet are already in your shed, so they’re off the list.', screen: appNeed, screenAlt: 'Jib: What you’ll need, about $134, with three tools already in your inventory' },
+  { name: 'The hallway picture', time: '15 minutes', photo: print, pos: '50% 70%', alt: 'A framed picture leaning on a hallway wall under its nail', say: 'The nail’s already there.' , href: '/guides/features/quick-home-jobs-by-time/', link: 'More 15 minute jobs' },
+  { name: 'The tap', time: '20 minutes, maybe', photo: tap, pos: '50% 55%', alt: 'A dripping mixer tap with a tea towel tied round it and a saucepan underneath', say: 'A washer takes 20 minutes. A mixer needs a cartridge. Who’s allowed to do it depends on your state.', href: '/guides/how-to/how-to-fix-a-dripping-tap/', link: 'How to fix a dripping tap' },
+];
+---
+
+<section class="jobs" aria-labelledby="jobs-title">
+  <div class="wrap">
+    <h2 id="jobs-title">Pick one. Jib’s worked it out.</h2>
+    <ul>
+      {
+        jobs.map((j, i) => (
+          <li>
+            <details name="jobs" open={i === 0}>
+              <summary><span class="name">{j.name}</span><span class="time">{j.time}</span></summary>
+              <div class:list={['in on-navy', !j.screen && 'plain']}>
+                <Image src={j.photo} alt={j.alt} widths={[480, 900, 1300]} sizes="(max-width: 899px) 92vw, 720px" format="webp" quality={78} loading="lazy" class="pic" style={`object-position:${j.pos}`} />
+                <div class="say">
+                  <p>{j.say}</p>
+                  {j.href && <a class="spot" href={j.href}>{j.link}</a>}
+                  {j.screen && <div class:list={['ph', j.low && 'low']}><Phone src={j.screen} alt={j.screenAlt ?? ''} sizes="(max-width: 899px) 60vw, 300px" /></div>}
+                </div>
+              </div>
+            </details>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .jobs {
+    padding: clamp(56px, 7vw, 104px) 0 clamp(64px, 8vw, 120px);
+    background: var(--sky);
+  }
+  h2 {
+    margin: 0 0 clamp(14px, 2vw, 26px);
+    font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+    font-weight: 500;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    margin: 0;
+  }
+  summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    padding: clamp(9px, 1.1vw, 16px) 0;
+    color: var(--navy);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .name {
+    font-size: clamp(2.05rem, 7.2vw, 6.2rem);
+    font-weight: 560;
+    letter-spacing: -0.062em;
+    word-spacing: 0.09em;
+    line-height: 0.96;
+    transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .time {
+    flex: none;
+    font-size: clamp(0.98rem, 1.6vw, 1.4rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    word-spacing: 0.04em;
+  }
+  @media (max-width: 899px) {
+    summary {
+      display: grid;
+      gap: 4px;
+      padding: 11px 0;
+    }
+    .name {
+      font-size: min(10.4vw, 4.6rem);
+    }
+  }
+  @media (hover: hover) {
+    details:not([open]) summary:hover .name {
+      transform: translateX(0.14em);
+    }
+  }
+  .in {
+    display: grid;
+    overflow: hidden;
+    margin: 8px 0 22px;
+    border-radius: 28px;
+    background: var(--panel);
+  }
+  .in .pic {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+  }
+  .say {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 22px 0;
+  }
+  .say p {
+    margin: 0;
+    font-size: clamp(1.3rem, 2.1vw, 1.9rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    word-spacing: 0.04em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .spot {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 10px 0 18px;
+    font-weight: 500;
+    color: var(--pop);
+  }
+  .ph {
+    align-self: center;
+    width: min(66%, 250px);
+    height: 330px;
+    margin-top: 26px;
+  }
+  /* This answer is at the bottom of its screen. */
+  .ph.low {
+    display: flex;
+    align-items: flex-end;
+    margin-top: 24px;
+    margin-bottom: 26px;
+    overflow: hidden;
+    padding: 0;
+  }
+  @media (min-width: 900px) {
+    .in {
+      grid-template-columns: 1.3fr 1fr;
+      height: 560px;
+      border-radius: 36px;
+    }
+    .in .pic {
+      aspect-ratio: auto;
+      height: 560px;
+    }
+    .say {
+      padding: 42px 44px 0;
+      min-height: 0;
+    }
+    .ph {
+      flex: 1;
+      height: auto;
+      min-height: 0;
+      width: 292px;
+      margin-top: 30px;
+    }
+    .ph.low {
+      flex: 1;
+      margin: 30px 0 0;
+    }
+    .plain .say {
+      justify-content: flex-end;
+      padding-bottom: 34px;
+    }
+  }
+</style>

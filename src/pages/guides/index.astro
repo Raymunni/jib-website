@@ -199,13 +199,13 @@ const fresh = guides
     padding: 0 24px;
     border: 0;
     border-radius: 999px;
-    background: rgba(169, 208, 255, 0.13);
-    color: #fff;
+    background: var(--field);
+    color: var(--ink);
     font: 500 1.15rem/1 var(--font);
     letter-spacing: -0.02em;
   }
   #q::placeholder {
-    color: #9db3cd;
+    color: var(--dim);
     opacity: 1;
   }
   #q:focus {
@@ -223,18 +223,18 @@ const fresh = guides
     border: 0;
     border-radius: 999px;
     background: none;
-    color: #b9c9dc;
+    color: var(--soft);
     font: 500 1rem/1 var(--font);
     letter-spacing: -0.015em;
     cursor: pointer;
   }
   .chip:hover {
-    color: #fff;
-    background: rgba(169, 208, 255, 0.1);
+    color: var(--ink);
+    background: var(--quiet);
   }
   .chip[aria-pressed='true'] {
-    background: var(--note);
-    color: var(--navy);
+    background: var(--navy);
+    color: #fff;
   }
   /* On phones each filter group is one row that scrolls sideways. */
   @media (max-width: 719px) {
@@ -313,7 +313,7 @@ const fresh = guides
   }
   .lead-item {
     display: block;
-    color: #b9c9dc;
+    color: var(--soft);
     text-decoration: none;
   }
   .lead-item h2 {
@@ -328,7 +328,7 @@ const fresh = guides
     align-items: center;
     min-height: 44px;
     font-weight: 500;
-    color: var(--note);
+    color: var(--pop);
     text-decoration: underline;
     text-underline-offset: 5px;
     text-decoration-thickness: 1px;
@@ -364,11 +364,11 @@ const fresh = guides
     margin-left: 8px;
     padding: 1px 9px;
     border-radius: 999px;
-    background: rgba(169, 208, 255, 0.14);
+    background: var(--quiet);
     font-size: 0.85rem;
     letter-spacing: 0;
     vertical-align: 0.12em;
-    color: var(--note);
+    color: var(--pop);
   }
   .all {
     margin-top: 16px;
