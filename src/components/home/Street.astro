@@ -127,12 +127,13 @@ const fallback = (await getImage({ src: street, format: 'webp', width: 1800, qua
   }
   @media (max-width: 899px) {
     .hero {
-      height: calc(96vw + 432px + 62svh);
+      background: var(--sky);
+      height: calc(96vw + 368px + 62svh);
     }
     .pin {
       position: sticky;
       top: 0;
-      height: calc(96vw + 432px);
+      height: calc(96vw + 368px);
     }
     .street {
       width: 290vw;
@@ -144,17 +145,16 @@ const fallback = (await getImage({ src: street, format: 'webp', width: 1800, qua
       padding-top: 92px;
     }
     h1 {
-      font-size: min(12.9vw, 5.4rem);
-      line-height: 0.98;
+      font-size: min(10.1vw, 5.4rem);
+      line-height: 1;
     }
     .line {
       white-space: normal;
       text-wrap: balance;
     }
     .hero .knows {
-      justify-self: start;
-      margin-top: 0.14em;
-      font-size: 1.17em;
+      margin-top: 0.16em;
+      font-size: 1.5em;
     }
     .act {
       margin-top: 16px;

@@ -1,39 +1,34 @@
 ---
-// The five store screenshots, live: one photo of the street cut across all
-// five, the same words, the real screens (jib_jobs/build/brand-mockups-2026-12-28/r11.cjs).
-import { getImage } from 'astro:assets';
-import { SITE } from '../../config';
-import Phone from '../Phone.astro';
-import street from '../../assets/home/street.jpg';
-import see from '../../assets/home/five-see.jpg';
-import steps from '../../assets/home/five-steps.jpg';
-import shop from '../../assets/home/five-shop.jpg';
-import safe from '../../assets/home/five-safe.jpg';
-import home from '../../assets/home/five-home.jpg';
+// The five store screenshots, exactly as approved on 29 Dec 2026
+// (jib_jobs/build/brand-mockups-2026-12-28/store-final-2026-12-29).
+// One street runs behind all five. The photo was cut for a gap of 5% of a
+// screenshot's width, so keep that gap or the roofs stop lining up.
+import { Image } from 'astro:assets';
+import see from '../../assets/home/store-1-see.jpg';
+import steps from '../../assets/home/store-2-steps.jpg';
+import shop from '../../assets/home/store-3-shop.jpg';
+import safe from '../../assets/home/store-4-safe.jpg';
+import knows from '../../assets/home/store-5-knows.jpg';
 
-// The same two files the top of the page uses, so nothing extra is downloaded.
-const cut = async (q: number) => (await getImage({ src: street, format: 'avif', width: 2336, quality: q })).src;
-const bg = await cut(58);
-const bgPhone = await cut(50);
 const five = [
-  { a: 'See it finished', b: 'before you start.', s: see, alt: 'Jib’s AI preview: a tired cottage on the left of the slider, the same house painted on the right' },
-  { a: 'Every step,', b: 'worked out for you.', s: steps, alt: 'Jib: Replace cracked floor tile, 1 hour plus overnight drying, about $53, with five steps' },
-  { a: 'Know what to buy', b: 'before you go.', s: shop, alt: 'Jib’s shopping list, with every part marked with the job it’s for' },
-  { a: 'Do it safely,', b: 'start to finish.', s: safe, alt: 'Jib’s safety notes for oiling a deck, the serious one first' },
-  { a: SITE.answer, b: '', s: home, alt: 'Jib’s home list for Our place, eight jobs with photos' },
+  { t: 'See it finished before you start.', s: see, alt: 'Jib’s AI preview: a tired cottage on the left of the slider, the same house painted on the right' },
+  { t: 'Every step, worked out for you.', s: steps, alt: 'Jib: Replace cracked floor tile, 1 hour plus overnight drying, about $53, with five steps' },
+  { t: 'Know what to buy before you go.', s: shop, alt: 'Jib’s shopping list, with every part marked with the job it’s for' },
+  { t: 'Do it safely, start to finish.', s: safe, alt: 'Jib’s safety notes for oiling a deck, the serious one first' },
+  { t: 'Jib knows how.', s: knows, alt: 'Jib’s home list for Our place, eight jobs with photos' },
 ];
 ---
 
-<section class="how five" id="what-jib-does" aria-labelledby="five-title" style={`--street:url(${bg});--street-phone:url(${bgPhone})`}>
+<section class="how five" id="what-jib-does" aria-labelledby="five-title">
   <div class="wrap">
     <h2 class="display" id="five-title"><span>Jib does the homework.</span> <span>You do the handiwork.</span></h2>
   </div>
   <ul tabindex="0" aria-label="What Jib does">
     {
-      five.map((x, i) => (
-        <li style={`--i:${i}`}>
-          <h3 class:list={[!x.b && 'knows']}>{x.b ? <Fragment>{x.a}<br />{x.b}</Fragment> : x.a}</h3>
-          <div class="ph"><Phone src={x.s} alt={x.alt} sizes="(max-width: 899px) 58vw, 220px" /></div>
+      five.map((x) => (
+        <li>
+          <h3 class="visually-hidden">{x.t}</h3>
+          <Image src={x.s} alt={x.alt} widths={[330, 660, 990]} sizes="(max-width: 1099px) min(76vw, 330px), 280px" format="avif" quality={62} loading="lazy" />
         </li>
       ))
     }
@@ -49,9 +44,10 @@ const five = [
     display: block;
   }
   ul {
+    --shot: min(76vw, 330px);
     list-style: none;
     display: flex;
-    gap: 12px;
+    gap: calc(var(--shot) * 0.05);
     width: 100%;
     max-width: 1520px;
     margin: clamp(30px, 4vw, 56px) auto 0;
@@ -66,59 +62,28 @@ const five = [
   }
   li {
     position: relative;
-    flex: 0 0 min(76vw, 330px);
-    aspect-ratio: 1320 / 2868;
+    flex: 0 0 var(--shot);
     margin: 0;
-    overflow: hidden;
-    border-radius: 9% / 4.4%;
     scroll-snap-align: start;
-    /* One photo behind all five: each panel shows the next fifth of it. */
-    background: #8fbdea var(--street) calc(var(--i) * 25%) 93% / 500% auto;
-    container-type: inline-size;
   }
-  h3 {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 45cqw;
-    margin: 0;
-    padding-top: 1cqw;
-    font-size: 9.35cqw;
-    font-weight: 560;
-    letter-spacing: -0.042em;
-    word-spacing: 0.09em;
-    line-height: 1.08;
-    text-align: center;
+  li :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8% / 3.7%;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
     white-space: nowrap;
-    color: var(--navy);
-  }
-  h3:not(.knows) {
-    display: grid;
-    place-content: center;
-  }
-  h3.knows {
-    font: 550 15.6cqw/1 'Caveat', cursive;
-    letter-spacing: -0.015em;
-    word-spacing: 0;
-  }
-  .ph {
-    width: 74%;
-    margin: 0 auto;
-  }
-  @media (max-width: 899px) {
-    li {
-      background-image: var(--street-phone);
-    }
   }
   @media (min-width: 1100px) {
     ul {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
+      --shot: calc((min(100vw, 1520px) - 2 * var(--gutter)) / 5.2);
       overflow: visible;
-    }
-    li {
-      max-width: none;
     }
   }
 </style>
