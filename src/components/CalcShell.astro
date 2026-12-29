@@ -44,7 +44,7 @@ const jsonLd = [
 ];
 ---
 
-<Base title={title} description={description} jsonLd={jsonLd}>
+<Base title={title} description={description} jsonLd={jsonLd} ogImage={`/og/pages/${path.split('/').filter(Boolean).pop()}.jpg`}>
   <div class="wrap calc-page">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/tools/">Free tools</a></nav>
     <h1>{heading}</h1>

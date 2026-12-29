@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import AppCta from '../../components/AppCta.astro';
+import Show from '../../components/Show.astro';
 import { SITE, HUBS, type Campaign } from '../../config';
 import { guideSlug, guideUrl, formatDate, type Guide } from '../../lib/guides';
 import { extractFaqs } from '../../lib/faq';
@@ -31,7 +32,7 @@ const pillar = siblings.find((g) => g.data.pillar);
 const explicit = d.related.map((id) => all.find((g) => g.id === id)).filter((g): g is Guide => Boolean(g));
 const related = d.pillar
   ? siblings.sort((a, b) => a.data.order - b.data.order)
-  : [...new Set([...explicit, ...(pillar ? [pillar] : []), ...siblings.filter((g) => !g.data.pillar)])].slice(0, 5);
+  : [...new Set([...explicit, ...(pillar ? [pillar] : []), ...siblings.filter((g) => !g.data.pillar)])].slice(0, 6);
 
 const toc = headings.filter((h) => h.depth === 2);
 
@@ -78,7 +79,7 @@ const jsonLd = [
 ---
 
 <Base title={d.title} description={d.description} ogType="article" ogImage={d.image} jsonLd={jsonLd}>
-  {d.image && webpSrcset(d.image) && <link slot="head" rel="preload" as="image" type="image/webp" imagesrcset={webpSrcset(d.image)} imagesizes="(max-width: 860px) calc(100vw - 40px), 820px" fetchpriority="high" />}
+  {d.image && webpSrcset(d.image) && <link slot="head" rel="preload" as="image" type="image/webp" imagesrcset={webpSrcset(d.image)} imagesizes="(max-width: 860px) calc(100vw - 40px), 700px" fetchpriority="high" />}
   <article class="wrap guide">
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="/guides/">Guides</a>
@@ -101,7 +102,7 @@ const jsonLd = [
       {
         d.image && (
           <picture class="hero-pic">
-            {webpSrcset(d.image) && <source type="image/webp" srcset={webpSrcset(d.image)} sizes="(max-width: 860px) calc(100vw - 40px), 820px" />}
+            {webpSrcset(d.image) && <source type="image/webp" srcset={webpSrcset(d.image)} sizes="(max-width: 860px) calc(100vw - 40px), 700px" />}
             <img class="hero" src={d.image} alt={d.imageAlt ?? ''} width="1376" height="768" fetchpriority="high" />
           </picture>
         )
@@ -129,7 +130,7 @@ const jsonLd = [
       }
 
       <div class="prose body">
-        <Content components={{ AppCta }} />
+        <Content components={{ AppCta, Show }} />
 
         <AppCta text={d.cta} headline={d.ctaHeadline} image={d.ctaImage} imageAlt={d.ctaImageAlt} shot={d.ctaShot} campaign={campaign} variant="end" />
 
@@ -168,11 +169,14 @@ const jsonLd = [
       related.length > 0 && (
         <section class="related" aria-labelledby="related">
           <h2 id="related">{d.pillar ? 'Guides in this series' : 'Related guides'}</h2>
-          <div class="grid grid-2">
+          <div class="more">
             {related.map((g) => (
-              <a class="card rel" href={guideUrl(g)}>
+              <a class="rel" href={guideUrl(g)}>
+                <picture>
+                  {webpSrcset(g.data.image) && <source type="image/webp" srcset={webpSrcset(g.data.image)} sizes="(max-width: 699px) 116px, 380px" />}
+                  <img src={g.data.image ?? '/og/default.jpg'} alt="" width="1376" height="768" loading="lazy" decoding="async" />
+                </picture>
                 <strong>{g.data.title}</strong>
-                <span class="muted">{g.data.description}</span>
               </a>
             ))}
           </div>
@@ -306,6 +310,34 @@ const jsonLd = [
     border-radius: 24px;
     background: var(--navy);
   }
+  /* On a computer the answer sits beside the photo, so it's on the first screen. */
+  @media (min-width: 1000px) {
+    .guide-head {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      column-gap: 20px;
+      max-width: none;
+    }
+    .guide-head > * {
+      grid-column: 1 / -1;
+    }
+    .guide-head h1 {
+      max-width: 17em;
+    }
+    /* Placed by hand: the picture tag's source line would otherwise take a cell. */
+    .guide-head .hero {
+      grid-area: 9 / 1;
+      height: calc(100% - 18px);
+    }
+    .guide-head .answer {
+      grid-area: 9 / 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-top: 18px;
+      padding: 28px;
+    }
+  }
   .answer-label {
     margin: 0 0 6px;
     font-size: 1rem;
@@ -379,21 +411,55 @@ const jsonLd = [
   .related {
     margin-top: 64px;
   }
-  .rel {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    text-decoration: none;
-    color: var(--text);
+  .more {
+    display: grid;
+    gap: 14px;
+    margin-top: 22px;
   }
-  .rel:hover {
-    border-color: var(--accent-2);
-    color: var(--text);
+  .rel {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    gap: 16px;
+    align-items: center;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .rel img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.3;
+    object-fit: cover;
+    border-radius: 14px;
   }
   .rel strong {
-    font-size: 1.05rem;
+    font-size: 1.08rem;
+    font-weight: 560;
+    letter-spacing: -0.03em;
+    word-spacing: 0.04em;
+    line-height: 1.2;
   }
-  .rel span {
-    font-size: 0.9rem;
+  .rel:hover strong {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  @media (min-width: 700px) {
+    .more {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px 20px;
+    }
+    .rel {
+      display: block;
+    }
+    .rel img {
+      aspect-ratio: 16 / 10;
+      border-radius: 20px;
+    }
+    .rel strong {
+      display: block;
+      margin-top: 12px;
+    }
   }
 </style>
