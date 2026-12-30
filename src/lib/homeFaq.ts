@@ -3,7 +3,7 @@ export type Qa = { q: string; a: string };
 export const homeFaqs: Qa[] = [
   {
     q: 'Is Jib free?',
-    a: 'Yes. It’s free to download, and so is keeping your jobs, rooms, photos and reminders. You also get 10 AI credits a month to plan jobs with. If you want more, Home Owner is A$4.99 a month.',
+    a: 'Yes. It’s free to download, and so is keeping your jobs, rooms, photos and reminders. Jib also plans your first job for free, and shows you one finished. After that, Home Owner is A$4.99 a month.',
   },
   {
     q: 'Does Jib tell me if a job is legal to do myself?',
