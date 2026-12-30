@@ -21,7 +21,8 @@ import { SITE } from '../config';
     <li><strong>Google or Apple Sign-In:</strong> we receive your name and email address from Google or Apple (and a profile photo, for Google), and a unique account identifier (via Firebase Authentication).</li>
     <li><strong>Email/password:</strong> we receive the email address and password you provide; the password is stored and verified by Firebase Authentication, not by us directly, and we never see it in plain text.</li>
   </ul>
-  <p>You can also use the app without signing in; in that case your data stays only on your device and is not backed up to the cloud.</p>
+  <p>You can also use the free plan without signing in. Your houses, jobs and photos then stay on your device and aren’t backed up to the cloud. Some details still leave it when you use Jib’s AI features, such as your free first job plan and first Visualise (see section 4).</p>
+  <p>If you start a paid plan or a trial without signing in, Jib makes an account for that phone with a random identifier and no name, email or password. It keeps your data in the cloud like any other account (see section 5). If you sign in later, everything in it moves with you.</p>
 
   <h3>2.2 Content you create</h3>
   <ul>
@@ -49,7 +50,7 @@ import { SITE } from '../config';
 
   <h2>3. How we use your information</h2>
   <ul>
-    <li>To provide the app, storing your houses, spaces, jobs, photos and shopping lists, and syncing them across your devices when you’re signed in</li>
+    <li>To provide the app, storing your houses, spaces, jobs, photos and shopping lists, and keeping them in the cloud when you’re signed in or on a paid plan</li>
     <li>To generate AI job plans, steps, shopping suggestions and safety warnings (see section 4)</li>
     <li>To generate a general climate and building-context summary for your suburb</li>
     <li>To maintain and improve the app, including diagnosing bugs</li>
@@ -61,16 +62,17 @@ import { SITE } from '../config';
   <p>Jib uses Anthropic’s Claude API to power job planning, steps, shopping suggestions, follow-up questions, reading photos of your tools, writing tradie briefs and turning jobs you add by voice into job entries. When you use these features, the relevant details (such as a job’s title, description, room and house details, the text of what you said and, where relevant, a photo you’ve attached) are sent to Anthropic to generate a response. See <a href="https://www.anthropic.com/legal/privacy">Anthropic’s Privacy Policy</a>.</p>
   <p>Jib also uses Google’s Gemini API to make images, for two features:</p>
   <ul>
-    <li><strong>Visualise it (AI previews):</strong> when you ask for a preview, the photo you choose and that job’s details (title, description, space, steps and materials) are sent to Google to draw a picture of how the space could look with the job done. The preview is saved to your account, like your photos, and is always labelled as an AI preview. You can remove it at any time.</li>
+    <li><strong>Visualise it (AI previews):</strong> when you ask for a preview, the photo you choose and that job’s details (title, description, space, steps and materials) are sent to Google to draw a picture of how the space could look with the job done. The preview is saved with your photos and is always labelled as an AI preview. Without an account, the only copy is on your phone. You can remove it at any time.</li>
     <li><strong>Tool and item pictures:</strong> generic product pictures of the tools and shopping list items on your jobs. Only the generic item name (for example “cordless drill”) is sent to Google. No photos, house details or personal information are sent, and every Jib user sees the same picture.</li>
   </ul>
+  <p>These requests go through our own server. If you use an AI feature without signing in, the server also counts uses against scrambled (hashed) versions of your app’s install identifier and your IP address, to stop abuse.</p>
   <p>We use Google’s paid Gemini API, under which Google doesn’t use this data to improve its products. See the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> and <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>.</p>
   <p><strong>AI-generated content is not professional advice.</strong> Steps, material suggestions, cost estimates and safety warnings are generated automatically and may be incomplete or inaccurate, or miss risks specific to your property.</p>
 
   <h2>5. Where your information is stored</h2>
   <ul>
     <li><strong>On your device:</strong> house, space, job and shopping data, and photos, are stored locally.</li>
-    <li><strong>In the cloud (only if signed in):</strong> the same data is synced to Google Firebase (Firestore and Firebase Storage) so it’s available across your devices. It’s tied to your account and not visible to other users, except people you choose to share a house with (see section 6.1).</li>
+    <li><strong>In the cloud (if you’re signed in, or on a paid plan or trial):</strong> the same data is synced to Google Firebase (Firestore and Firebase Storage). Once you sign in, it’s available across your devices. It’s tied to your account and not visible to other users, except people you choose to share a house with (see section 6.1).</li>
     <li><strong>Location lookups:</strong> resolving a suburb uses Google’s geocoding and Places services and, for AI-assisted matching, Anthropic’s API. Neither keeps this beyond what’s needed to return a result.</li>
   </ul>
   <h3>5.1 Storage outside Australia</h3>
@@ -92,7 +94,7 @@ import { SITE } from '../config';
   <ul>
     <li><strong>Access and correction:</strong> you can view and edit almost all your data in the app at any time.</li>
     <li><strong>Deletion:</strong> you can delete individual jobs, photos, spaces or houses, or delete your entire account (which permanently removes your cloud-synced data) from Settings.</li>
-    <li><strong>Local-only use:</strong> you can use the app without signing in, in which case no data leaves your device.</li>
+    <li><strong>Local-only use:</strong> you can use the free plan without signing in, and your houses, jobs and photos stay on your device. Job details and photos leave it only when you ask Jib’s AI to plan or picture a job (section 4). App usage and crash data (section 2.3) and location lookups (section 5) still apply.</li>
     <li><strong>Location:</strong> you can decline or revoke location permission at any time; the app falls back to manual suburb search.</li>
     <li><strong>Microphone:</strong> only needed to add jobs by voice. You can decline or revoke it at any time; everything else works without it.</li>
     <li><strong>Shared houses:</strong> leave a shared house, or stop sharing one, from Settings at any time.</li>
