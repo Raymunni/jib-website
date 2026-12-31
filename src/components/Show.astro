@@ -2,26 +2,26 @@
 // One Jib feature inside a guide: the words, and the real screen beside them.
 // Used by the "Jib features, explained" page.
 import Phone from './Phone.astro';
-import steps from '../assets/home/screen-steps.jpg';
+import job from '../assets/home/app-job-cupboard.png';
 import visualise from '../assets/home/screen-visualise.jpg';
 import shop from '../assets/home/screen-shop.jpg';
 import plan from '../assets/home/screen-plan.jpg';
 import gallery from '../assets/home/screen-gallery.jpg';
-import tradie from '../assets/home/app-tradie.png';
+import tradie from '../assets/home/app-job-power.png';
 import inventory from '../assets/home/app-inventory.png';
 import quote from '../assets/home/app-quote.png';
 import chat from '../assets/home/app-chat.png';
-const screens = { steps, visualise, shop, plan, gallery, tradie, inventory, quote, chat };
+const screens = { job, visualise, shop, plan, gallery, tradie, inventory, quote, chat };
 interface Props {
   screen: keyof typeof screens;
   alt: string;
-  /** The part that matters is at the bottom of this screen. */
-  low?: boolean;
+  /** Show most of the screen: the steps or the message are lower down it. */
+  tall?: boolean;
 }
-const { screen, alt, low } = Astro.props;
+const { screen, alt, tall } = Astro.props;
 ---
 
-<div class:list={['show', 'on-navy', low && 'low']}>
+<div class:list={['show', 'on-navy', tall && 'tall']}>
   <div class="words"><slot /></div>
   <div class="ph"><Phone src={screens[screen]} alt={alt} sizes="(max-width: 699px) 62vw, 250px" /></div>
 </div>
@@ -54,11 +54,10 @@ const { screen, alt, low } = Astro.props;
     height: 330px;
     margin: 0 auto;
   }
-  .low .ph {
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-    margin-bottom: 24px;
+  .tall .ph {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 0.53;
   }
   @media (min-width: 700px) {
     .show {
@@ -72,9 +71,12 @@ const { screen, alt, low } = Astro.props;
       height: 100%;
       min-height: 0;
     }
-    .low .ph {
-      height: 340px;
-      margin: 0;
+    .tall {
+      height: 510px;
+    }
+    .tall .ph {
+      height: 100%;
+      aspect-ratio: auto;
     }
   }
 </style>

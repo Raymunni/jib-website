@@ -16,12 +16,14 @@ const body = encodeURIComponent('Please delete my Jib account and all its data.\
     <li>Scroll to the bottom and tap <strong>Delete account</strong>.</li>
     <li>Tap <strong>Yes, delete</strong>.</li>
   </ol>
+  <p>This works even if you pay for Jib and have never signed in.</p>
   <p>If the app asks you to sign in again first, that’s a security check: sign out, sign back in, then delete again.</p>
 
   <h2>Without the app</h2>
   <p>
     Email <a href={`mailto:${SITE.email}?subject=${subject}&body=${body}`}>{SITE.email}</a> with the subject “Delete my Jib account”, ideally from the email address you use for Jib. We’ll confirm it’s your account, delete it within 30 days, and let you know when it’s done.
   </p>
+  <p>If you pay for Jib but have never signed in, we don’t have your email, so we can’t tell which account is yours. Delete it in the app before you remove Jib or change phones, or sign in first.</p>
 
   <h2 id="delete-some-data">Delete some data, keep your account</h2>
   <p>You don’t have to delete your account to remove data:</p>
@@ -38,7 +40,7 @@ const body = encodeURIComponent('Please delete my Jib account and all its data.\
     <li>Your account and sign-in</li>
     <li>Every house, space and job you created, with its photos, shopping list, inventory and AI conversations</li>
     <li>Your membership of any shared house. Houses you shared stop being shared; other members lose access to them.</li>
-    <li>Any unused AI credits</li>
+    <li>Any unused credits</li>
   </ul>
   <p>This can’t be undone.</p>
 
@@ -46,7 +48,8 @@ const body = encodeURIComponent('Please delete my Jib account and all its data.\
   <ul>
     <li><strong>Anonymous usage and crash data</strong>, which isn’t linked to your name or email, is kept for up to 14 months and then deleted automatically.</li>
     <li><strong>Purchase records</strong> are kept by Apple, Google and RevenueCat as their own policies and the law require.</li>
-    <li><strong>Data only on your phone</strong> (if you used Jib without signing in) stays until you delete the app.</li>
+    <li><strong>Credits used this month:</strong> if you have a subscription, we keep how many of its credits were used this month, so the same month can’t be claimed twice. It’s kept against the subscription, with no account attached.</li>
+    <li><strong>Data only on your phone</strong> (if you used the free plan without signing in) stays until you delete the app.</li>
     <li><strong>Your Google account or Apple ID</strong> isn’t touched. Jib only uses them to sign you in, and deletes just the data Jib itself stored.</li>
   </ul>
 

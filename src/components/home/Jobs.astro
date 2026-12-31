@@ -10,17 +10,19 @@ import wall from '../../assets/home/wall.jpg';
 import print from '../../assets/home/print.jpg';
 import tap from '../../assets/home/tap.jpg';
 import appHome from '../../assets/home/app-home.png';
-import appTradie from '../../assets/home/app-tradie.png';
-import appNeed from '../../assets/home/app-need.png';
-import appSteps from '../../assets/home/app-steps.png';
+import jobPower from '../../assets/home/app-job-power.png';
+import jobCupboard from '../../assets/home/app-job-cupboard.png';
+import jobWall from '../../assets/home/app-job-wall.png';
+import jobPrint from '../../assets/home/app-job-print.png';
+import jobTap from '../../assets/home/app-job-tap.png';
 
 const jobs = [
-  { name: 'The cupboard door', time: '30 minutes', photo: cupboard, pos: '40% 45%', alt: 'A crooked cupboard door held shut with a hair tie, with a blue note on it that says Saturday', say: 'The bottom hinge has pulled out. Six steps and about $12, starting at the top hinge.', screen: appSteps, screenAlt: 'Jib: Directions, 30 minutes, starting with: Take the door off the top hinge' },
+  { name: 'The cupboard door', time: '30 minutes', photo: cupboard, pos: '40% 45%', alt: 'A crooked cupboard door held shut with a hair tie, with a blue note on it that says Saturday', say: 'The bottom hinge has pulled out. Six steps and about $12, starting at the top hinge.', screen: jobCupboard, screenAlt: 'Jib’s job screen: Re-hang the cupboard door, 30 minutes, $12, you can do it yourself, then six steps starting with: Take the door off the top hinge' },
   { name: 'The gutter', time: '2 to 3 hours', photo: gutter, pos: '50% 72%', alt: 'A small tree growing out of a blocked gutter on a tiled roof', say: 'There’s a tree in it. Scoop it, flush it, check the downpipe. About $12.', screen: appHome, screenAlt: 'Jib: Clear the gutter, 2 to 3 hours, about $12, DIY', href: '/guides/home-maintenance/how-to-clean-gutters/', link: 'How to clean the gutters' },
-  { name: 'The power point', time: 'Leave it to a sparky', photo: power, pos: '40% 45%', alt: 'A scorched power point next to a kettle', say: 'Licensed work in every state. Jib tells you first, then writes the message to the electrician.', screen: appTradie, screenAlt: 'Jib: Needs a tradie. Power points are licensed electrical work where you live', low: true },
-  { name: 'The living room wall', time: 'One weekend', photo: wall, pos: '88% 40%', alt: 'Four paint samples on a living room wall above a grey sofa', say: 'About $134. The roller, the brush and the drop sheet are already in your shed, so they’re off the list.', screen: appNeed, screenAlt: 'Jib: What you’ll need, about $134, with three tools already in your inventory' },
-  { name: 'The hallway picture', time: '15 minutes', photo: print, pos: '50% 70%', alt: 'A framed picture leaning on a hallway wall under its nail', say: 'The nail’s already there.' , href: '/guides/features/quick-home-jobs-by-time/', link: 'More 15 minute jobs' },
-  { name: 'The tap', time: '20 minutes, maybe', photo: tap, pos: '50% 55%', alt: 'A dripping mixer tap with a tea towel tied round it and a saucepan underneath', say: 'A washer takes 20 minutes. A mixer needs a cartridge. Who’s allowed to do it depends on your state.', href: '/guides/how-to/how-to-fix-a-dripping-tap/', link: 'How to fix a dripping tap' },
+  { name: 'The power point', time: 'Leave it to a sparky', photo: power, pos: '40% 45%', alt: 'A scorched power point next to a kettle', say: 'Licensed work in every state. Jib tells you first, then writes the message to the electrician.', screen: jobPower, screenAlt: 'Jib’s job screen: Replace the scorched power point, 1 hour, $150 to $250, but it’s one for an electrician, with the message to send them written out' },
+  { name: 'The living room wall', time: 'One weekend', photo: wall, pos: '88% 40%', alt: 'Four paint samples on a living room wall above a grey sofa', say: 'About $134. The roller, the brush and the drop sheet are already in your shed, so they’re off the list.', screen: jobWall, screenAlt: 'Jib’s job screen: Paint the living room wall, 1 weekend, $134, with the materials priced and the roller, brush and drop sheet marked Got it' },
+  { name: 'The hallway picture', time: '15 minutes', photo: print, pos: '50% 70%', alt: 'A framed picture leaning on a hallway wall under its nail', say: 'The nail’s already there.', screen: jobPrint, screenAlt: 'Jib’s job screen: Hang the hallway picture, 15 minutes, $0, you can do it yourself, in four steps', href: '/guides/features/quick-home-jobs-by-time/', link: 'More 15 minute jobs' },
+  { name: 'The tap', time: '45 minutes', photo: tap, pos: '50% 55%', alt: 'A dripping mixer tap with a tea towel tied round it and a saucepan underneath', say: 'A mixer takes a cartridge. Owners can fit one in NSW, Victoria and WA. In Queensland, call a plumber.', screen: jobTap, screenAlt: 'Jib’s job screen: Stop the kitchen tap dripping, 45 minutes, $28, in six steps', href: '/guides/how-to/how-to-fix-a-dripping-tap/', link: 'How to fix a dripping tap' },
 ];
 ---
 
@@ -33,12 +35,12 @@ const jobs = [
           <li>
             <details name="jobs" open={i === 0}>
               <summary><span class="name">{j.name}</span><span class="time">{j.time}</span></summary>
-              <div class:list={['in on-navy', !j.screen && 'plain']}>
+              <div class="in on-navy">
                 <Image src={j.photo} alt={j.alt} widths={[480, 900, 1300]} sizes="(max-width: 899px) 92vw, 720px" format="webp" quality={78} loading="lazy" class="pic" style={`object-position:${j.pos}`} />
                 <div class="say">
                   <p>{j.say}</p>
                   {j.href && <a class="spot" href={j.href}>{j.link}</a>}
-                  {j.screen && <div class:list={['ph', j.low && 'low']}><Phone src={j.screen} alt={j.screenAlt ?? ''} sizes="(max-width: 899px) 60vw, 300px" /></div>}
+                  <div class="ph"><Phone src={j.screen} alt={j.screenAlt} sizes="(max-width: 899px) 70vw, 300px" /></div>
                 </div>
               </div>
             </details>
@@ -141,34 +143,26 @@ const jobs = [
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    margin: 10px 0 18px;
+    margin: 6px 0 0;
     font-weight: 500;
     color: var(--pop);
   }
   .ph {
     align-self: center;
-    width: min(66%, 250px);
-    height: 330px;
+    width: min(76%, 280px);
+    min-height: 0;
+    aspect-ratio: 0.53;
     margin-top: 26px;
-  }
-  /* This answer is at the bottom of its screen. */
-  .ph.low {
-    display: flex;
-    align-items: flex-end;
-    margin-top: 24px;
-    margin-bottom: 26px;
-    overflow: hidden;
-    padding: 0;
   }
   @media (min-width: 900px) {
     .in {
       grid-template-columns: 1.3fr 1fr;
-      height: 560px;
+      height: 700px;
       border-radius: 36px;
     }
     .in .pic {
       aspect-ratio: auto;
-      height: 560px;
+      height: 700px;
     }
     .say {
       padding: 42px 44px 0;
@@ -176,18 +170,12 @@ const jobs = [
     }
     .ph {
       flex: 1;
-      height: auto;
-      min-height: 0;
+      aspect-ratio: auto;
       width: 292px;
       margin-top: 30px;
     }
-    .ph.low {
-      flex: 1;
-      margin: 30px 0 0;
-    }
-    .plain .say {
-      justify-content: flex-end;
-      padding-bottom: 34px;
-    }
+  }
+  .spot + .ph {
+    margin-top: 10px;
   }
 </style>

@@ -335,6 +335,19 @@ const qr = await qrSvg(`${SITE.url}/app/`);
           font-size: 0.95rem;
         }
       }
+      /* The smallest phones have no room for the third link. */
+      @media (max-width: 359px) {
+        .nav-what {
+          display: none !important;
+        }
+        nav {
+          gap: 11px;
+        }
+        nav a:not(.btn) {
+          font-size: 0.86rem;
+          white-space: nowrap;
+        }
+      }
       .site-footer {
         margin-top: var(--section);
         background: #061427;
